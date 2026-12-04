@@ -264,7 +264,7 @@ enyo.kind({
 				{kind: "Input", alwaysLooksFocused: true, name: "joinUsername", changeOnInput: true, onkeydown: "usernameKeyDowned", onchange: "joinInfoChanged", autoCapitalize: "lowercase", autocorrect: false, spellcheck: false},
 			]},
 			{kind: "RowGroup", name:"passwordGroup", caption: WiFiG11nResources.$L("Password"), showing: false, components: [
-				{kind: "PasswordInput", alwaysLooksFocused: true, name: "joinPassword", changeOnInput: true, onkeydown: "passwordKeyDowned", onchange: "joinInfoChanged", autoCapitalize: "lowercase", autocorrect: false, spellcheck: false },
+				{kind: "PasswordInput", revealable: true, alwaysLooksFocused: true, name: "joinPassword", changeOnInput: true, onkeydown: "passwordKeyDowned", onchange: "joinInfoChanged", autoCapitalize: "lowercase", autocorrect: false, spellcheck: false },
 			]},
 			{kind: "RowGroup", name: "securityGroup", caption: WiFiG11nResources.$L("NETWORK SECURITY"), components: [
 				{kind: "ListSelector", name: "securityList", onChange: "handleSecuritySelection", items: [

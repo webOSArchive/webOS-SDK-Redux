@@ -36,6 +36,21 @@ for p in "$LUNACY"/LunaRuntimes/enyo-1.0/patches/*.patch; do
         { echo "update-frameworks: $(basename "$p") does not apply to the TouchPad's Enyo" >&2; exit 1; }
     echo "enyo: applied $(basename "$p")"
 done
+# Patches made here for Lunacy's series and not yet in it (lunacy-pending/enyo-1.0), applied
+# after it. Once Lunacy carries a patch of the same name, its own copy is the one applied above
+# and this one is skipped: delete it then.
+PENDING=""
+for p in "$HERE"/lunacy-pending/enyo-1.0/*.patch; do
+    [ -e "$p" ] || continue
+    if [ -e "$LUNACY/LunaRuntimes/enyo-1.0/patches/$(basename "$p")" ]; then
+        echo "enyo: $(basename "$p") is in Lunacy's series now; delete lunacy-pending's copy"
+        continue
+    fi
+    (cd "$F/enyo/1.0" && patch -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
+        { echo "update-frameworks: lunacy-pending's $(basename "$p") does not apply to the TouchPad's Enyo" >&2; exit 1; }
+    echo "enyo: applied $(basename "$p") (pending in Lunacy)"
+    PENDING="$PENDING $(basename "$p")"
+done
 cat > "$F/enyo/1.0/NOTICE" <<NOTICE
 Enyo 1.0 as it is on the reference TouchPad (webOS CE 3.1.0), /usr/palm/frameworks/enyo/0.10,
 with Lunacy's patches applied (LunaRuntimes/enyo-1.0/patches at Lunacy $LUNACY_REV,
@@ -43,6 +58,9 @@ github.com/webOSArchive/Lunacy). Enyo itself is Apache 2.0 (Hewlett-Packard;
 github.com/enyojs/enyo-1.0). The libraries and localized resources HP shipped on the device and
 never released with the source (lib/networkproxy among them) are Palm/HP's, distributed as
 abandonware, like Mojo.
+NOTICE
+[ -n "$PENDING" ] && cat >> "$F/enyo/1.0/NOTICE" <<NOTICE
+Also applied, made for Lunacy's series and not yet in it (lunacy-pending/enyo-1.0 in the SDK):$PENDING.
 NOTICE
 
 # ---- Mojo: the SDK's submission 506, with the device's mojocommon files in place ----
@@ -62,7 +80,12 @@ done
 for name in 0003-scene-fills-its-scroller 0005-dashboard-count-on-one-line; do
     p="$LUNACY/LunaRuntimes/mojo/patches/$name.patch"
     [ -e "$p" ] || continue
-    # The patch names submissions/506/...; here the submission is the folder itself.
+    # The patch names submissions/506/...; here the submission is the folder itself. Files that
+    # aren't links on the device aren't refreshed on each run, so one already applied is left alone.
+    if (cd "$M" && patch -p3 -R --dry-run --silent --fuzz=0 < "$p" >/dev/null 2>&1); then
+        echo "mojo: $name already applied"
+        continue
+    fi
     (cd "$M" && patch -p3 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
         { echo "update-frameworks: $name does not apply to the SDK's Mojo" >&2; exit 1; }
     echo "mojo: applied $name"

@@ -13,8 +13,8 @@ enyo.kind ({
 	components: [		
 		{name: "hint", className: "enyo-dialog-prompt-message"},
 		{name: "error", showing: false},
-		{name: "password", kind: "PasswordInput", hint: rb_auth.$L("enter password..."), onkeypress:"handleKeyPress"},
-		{name: "passwordconfirm", kind: "PasswordInput", hint: rb_auth.$L("confirm password..."), onkeypress:"handleKeyPress"},
+		{name: "password", kind: "PasswordInput", revealable: true, hint: rb_auth.$L("enter password..."), onkeypress:"handleKeyPress"},
+		{name: "passwordconfirm", kind: "PasswordInput", revealable: true, hint: rb_auth.$L("confirm password..."), onkeypress:"handleKeyPress"},
 		{name: "acceptButton", content:rb_auth.$L("Done"), className:"enyo-button-affirmative", kind: "Button", onclick: "acceptClick"},
 		{name: "cancelButton", content:rb_auth.$L("Cancel"), kind: "Button", onclick: "cancelClick"},
 		{name: "setPassword", kind:"PalmService", service:"palm://com.palm.systemmanager/", method: "setDevicePasscode", onSuccess:"setPasswordSuccess", onFailure: "setPasswordFailure"}

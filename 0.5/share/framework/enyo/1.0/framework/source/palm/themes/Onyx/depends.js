@@ -37,6 +37,7 @@
 	"css/RoundedInput.css",
 	"css/Input.css",
 	"css/SearchInput.css",
+	"css/PasswordInput.css",
 	"css/ToolInput.css",
 	"css/RichText.css",
 	"css/Spinner.css",

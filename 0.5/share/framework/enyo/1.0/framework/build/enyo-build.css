@@ -2209,6 +2209,16 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	}
 }
 
+/* palm/themes/Onyx/css/PasswordInput.css */
+
+/* Lunacy (patch 0018): PasswordInput's Show/Hide control (revealable: true), at the right end
+   of the field, in the theme's label style (.enyo-label). */
+.enyo-password-input-reveal {
+	padding: 0 0 0 8px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
 /* palm/themes/Onyx/css/ToolInput.css */
 
 .enyo-input.enyo-tool-input {

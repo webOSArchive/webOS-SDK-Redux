@@ -29,6 +29,11 @@ The device's tree with Lunacy's series (`LunaRuntimes/enyo-1.0/patches`, documen
 [CHANGES.md](https://github.com/webOSArchive/Lunacy/blob/main/LunaRuntimes/enyo-1.0/CHANGES.md))
 applied with no fuzz; a patch that no longer applies stops the script.
 
+A patch made here for Lunacy's series, before Lunacy has it, goes in `lunacy-pending/enyo-1.0/`
+under the name it will have there. The script applies it after Lunacy's series and names it in
+the `NOTICE`; once Lunacy carries a patch of that name, the script applies Lunacy's copy, skips
+this one and says to delete it. Pending now: **0018-password-input-reveal** (below).
+
 0.3 shipped the copy from HP's 3.0.5 SDK. Its built `enyo-build.js` is byte-identical to the
 TouchPad's, but it lacked the device's localized `resources/` folders and some of its
 libraries (`lib/networkproxy`, newer `accounts` files). Measured against 0.3 by rendering every
@@ -43,6 +48,27 @@ What the patches do in a desktop browser:
 | 0002 `enyo.WebView` over an iframe | the control shows a page instead of an `<object>` that throws |
 | 0003, 0004 flex shares | boxes split and size as on the TouchPad's WebKit |
 | 0005 native web view | none (it only takes over inside Lunacy) |
+
+**0018, PasswordInput's Show/Hide control** (from LuneOS,
+[webOS-ports/enyo-1.0@4efd9b9](https://github.com/webOS-ports/enyo-1.0/commit/4efd9b9332a7cd00319b23ddf5adbc427d07c417)).
+`{kind: "PasswordInput", revealable: true}` puts a Show/Hide control at the right end of the
+field; a tap switches the `<input>` between `password` and `text` on the node, leaving the
+focus and the text where they were. It goes back to masked when the value is set to `""`, when
+the field is hidden and when `revealable` is switched off, and a disabled field can be masked
+but not revealed. A PasswordInput now holds autocorrect, spell checking and word completion off
+and capitals lowercase whatever the app asks for, and sets `autocomplete="off"` while revealed.
+It is off by default, and an older Enyo ignores the property, so an app that asks for it still
+runs on a TouchPad, masked. The libraries' sign-in fields ask for it: Wi-Fi's join password,
+Accounts' credentials, authlib's set-device-password dialog and the captive portal. The SDK adds
+what LuneOS's commit left out: "Show" and "Hide" in the framework's string tables (de, es, fr,
+it), in `source/resources` and `build/resources`. Checked in headless Chromium, from
+`build/enyo-build.js` and from `source/` (`?debug=1`): 29 checks each, covering the type, the
+caption, the keyboard attributes, the kept node and text, re-masking, a disabled field, a
+converted `inputType: "password"` field, one in a RowGroup and `setRevealable` at run time.
+
+**Not on the TouchPad yet.** webOS CE 3.2.0's Enyo doesn't have it, so a desktop preview (and
+Lunacy, once it takes the patch) shows the control where a TouchPad shows a plain masked field.
+`lunacy-pending/enyo-1.0/0018-check.html` is the check page.
 
 ## Mojo (submission 506)
 

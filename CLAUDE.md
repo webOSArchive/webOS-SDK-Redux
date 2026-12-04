@@ -344,7 +344,9 @@ novacom -w run file://bin/cat -- /etc/palm-build-info
 **Both are generated, not hand-edited.** `update-frameworks.sh` builds them from the
 reference TouchPad's own trees plus Lunacy's patch series, and each records the Lunacy
 revision in its `NOTICE`; see [FRAMEWORKS.md](FRAMEWORKS.md). Change a patch in Lunacy and
-re-run the script, rather than editing files under `share/framework/`. They only serve
+re-run the script, rather than editing files under `share/framework/`. A patch made here before
+Lunacy takes it goes in `lunacy-pending/enyo-1.0/`, under the name it will have in Lunacy's
+series; delete it once Lunacy has it (the script says so). They only serve
 desktop-browser previews: devices load the framework the OS carries.
 
 ### Enyo (primary for webOS 3.x)
