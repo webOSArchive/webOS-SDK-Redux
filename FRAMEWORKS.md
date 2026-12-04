@@ -61,14 +61,16 @@ It is off by default, and an older Enyo ignores the property, so an app that ask
 runs on a TouchPad, masked. The libraries' sign-in fields ask for it: Wi-Fi's join password,
 Accounts' credentials, authlib's set-device-password dialog and the captive portal. The SDK adds
 what LuneOS's commit left out: "Show" and "Hide" in the framework's string tables (de, es, fr,
-it), in `source/resources` and `build/resources`. Checked in headless Chromium, from
+it), in `source/resources`; on the device `build/resources` is a link to it, and
+`update-frameworks.sh`, whose `cp -L` makes the link a copy, refreshes that copy after patching. Checked in headless Chromium, from
 `build/enyo-build.js` and from `source/` (`?debug=1`): 29 checks each, covering the type, the
 caption, the keyboard attributes, the kept node and text, re-masking, a disabled field, a
 converted `inputType: "password"` field, one in a RowGroup and `setRevealable` at run time.
 
-**Not on the TouchPad yet.** webOS CE 3.2.0's Enyo doesn't have it, so a desktop preview (and
-Lunacy, once it takes the patch) shows the control where a TouchPad shows a plain masked field.
-`lunacy-pending/enyo-1.0/0018-check.html` is the check page.
+**Not on the TouchPad yet.** webOS CE 3.2.0's Enyo doesn't have it, so a desktop preview and
+Lunacy show the control where a TouchPad shows a plain masked field (codepoet's call: a future
+webOS release takes it). The check page is Lunacy's
+[LunaRuntimes/enyo-1.0/checks/0018-check.html](https://github.com/webOSArchive/Lunacy/blob/main/LunaRuntimes/enyo-1.0/checks/0018-check.html).
 
 ## Mojo (submission 506)
 

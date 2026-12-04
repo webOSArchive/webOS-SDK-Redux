@@ -1,7 +1,6 @@
 Enyo 1.0 as it is on the reference TouchPad (webOS CE 3.1.0), /usr/palm/frameworks/enyo/0.10,
-with Lunacy's patches applied (LunaRuntimes/enyo-1.0/patches at Lunacy b6910e8,
+with Lunacy's patches applied (LunaRuntimes/enyo-1.0/patches at Lunacy 84fa43d,
 github.com/webOSArchive/Lunacy). Enyo itself is Apache 2.0 (Hewlett-Packard;
 github.com/enyojs/enyo-1.0). The libraries and localized resources HP shipped on the device and
 never released with the source (lib/networkproxy among them) are Palm/HP's, distributed as
 abandonware, like Mojo.
-Also applied, made for Lunacy's series and not yet in it (lunacy-pending/enyo-1.0 in the SDK): 0018-password-input-reveal.patch.

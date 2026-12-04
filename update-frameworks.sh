@@ -51,6 +51,12 @@ for p in "$HERE"/lunacy-pending/enyo-1.0/*.patch; do
     echo "enyo: applied $(basename "$p") (pending in Lunacy)"
     PENDING="$PENDING $(basename "$p")"
 done
+# On the device build/resources is a link to ../source/resources, so Lunacy's patches change
+# only source/resources. cp -L made the link a copy here: refresh it from the patched folder.
+if [ -L "$TP/enyo-0.10/framework/build/resources" ]; then
+    rm -rf "$F/enyo/1.0/framework/build/resources"
+    cp -R "$F/enyo/1.0/framework/source/resources" "$F/enyo/1.0/framework/build/resources"
+fi
 cat > "$F/enyo/1.0/NOTICE" <<NOTICE
 Enyo 1.0 as it is on the reference TouchPad (webOS CE 3.1.0), /usr/palm/frameworks/enyo/0.10,
 with Lunacy's patches applied (LunaRuntimes/enyo-1.0/patches at Lunacy $LUNACY_REV,
