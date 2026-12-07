@@ -280,6 +280,15 @@ read -p "Would you like to create a launchd service for automatic startup? [Y/n]
 if [[ ! $create_service =~ ^[Nn]$ ]]; then
     PLIST="/Library/LaunchDaemons/com.palm.novacomd.plist"
 
+    # Replace the service, not just its plist: a com.palm.novacomd that is
+    # already loaded (from the driver .pkg or an earlier run) would make the
+    # load below fail and keep the old binary running until the next reboot.
+    if launchctl list com.palm.novacomd >/dev/null 2>&1; then
+        log_info "Stopping the existing com.palm.novacomd service..."
+        launchctl bootout system/com.palm.novacomd 2>/dev/null || launchctl unload "$PLIST" 2>/dev/null || true
+        sleep 1
+    fi
+
     log_info "Creating launchd plist at: $PLIST"
 
     cat > "$PLIST" << EOF
