@@ -146,7 +146,7 @@ for path in "/usr/local/bin" "/opt/homebrew/bin" "/opt/nova/bin" "/usr/bin"; do
         log_info "Removing $path/novacomd..."
         if rm -f "$path/novacomd"; then
             log_success "Removed $path/novacomd"
-            ((REMOVED_COUNT++))
+            REMOVED_COUNT=$((REMOVED_COUNT + 1))
         else
             log_error "Failed to remove $path/novacomd"
         fi

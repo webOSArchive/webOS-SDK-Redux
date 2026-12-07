@@ -1,4 +1,4 @@
-# PalmSDK 0.5 Overview
+# PalmSDK 0.5.2 Overview
 
 This is a modernization of the 2011-era webOS SDK and driver for the Palm/HP mobile operating system. It works with devices like the Palm Pre or the HP TouchPad on modern desktop platforms.
 
@@ -11,14 +11,26 @@ The SDK consists of four parts, most of which were initially distributed separat
 
 The easiest, and most common deployment will use all four parts, but you can also pick and choose based on your needs.
 
-## Since 0.5 (not yet released)
+## What's new in 0.5.2
 
-- **LuneOS devices.** [LuneOS](https://www.webos-ports.org), the community's webOS for phones
-  and tablets that shipped with Android, works with every tool. novacomd finds a LuneOS device
-  through adb, lists it as `adb luneos`, and plays the device's part of novacom itself, since
-  LuneOS runs none: nothing is installed on the device. `palm-log` reads LuneOS's journal, and
-  `palm-launch` uses LuneOS's own application manager where webOS's falls short. See
-  [LuneOS](#luneos) below.
+- **LuneOS devices (experimental).** [LuneOS](https://www.webos-ports.org), the community's
+  webOS for phones and tablets that shipped with Android, works with every tool. novacomd finds
+  a LuneOS device through adb, lists it as `adb luneos`, and plays the device's part of novacom
+  itself, since LuneOS runs none: nothing is installed on the device. `palm-log` reads LuneOS's
+  journal, and `palm-launch` uses LuneOS's own application manager where webOS's falls short.
+  See [LuneOS](#luneos) below. So far it has been tested from a macOS host only. LuneOS support
+  is in novacomd, so you get it when `install.sh` builds novacomd from source (macOS and
+  Linux); the macOS driver `.pkg` and the Windows setup wizard still carry 0.5's novacomd,
+  which doesn't find LuneOS devices.
+- **Uninstallers finish the job.** The SDK, novacom and novacomd uninstallers stopped after
+  the first thing they removed (a `set -e` script counting with `((n++))`), leaving the
+  `palm-*` links behind, among others. *(Broken since 0.5.)*
+- **Clearer libusb check on Linux.** novacomd needs the libusb-0.1 API (libusb-compat);
+  `install.sh` no longer takes libusb-1.0 for it, so Arch and Fedora stop before anything is
+  installed, naming the package to add, rather than failing mid-build.
+- The SDK installers no longer link the Windows `.bat` launchers into the bin directory on
+  macOS and Linux.
+- Enyo: PasswordInput gains a Show/Hide control, from Lunacy's patch series.
 
 ## What's new in 0.5
 
@@ -94,7 +106,7 @@ A Windows release: Windows now gets what macOS and Linux got in 0.4. Thanks to
 - This SDK targets macOS (Intel or Apple Silicon) and 64-bit Linux. Windows gets a setup wizard (64-bit Windows 10 and 11) and a batch installer; see [Windows](#windows) below. On 32-bit Linux or very old OSX, the [legacy SDK](https://sdk.webosarchive.org) will likely work for you.
 - You will need some version of Java. This version of the toolchain is very tolerant of different versions of Java, but make sure you have at least Java 8 working!
 - You will need build tools for your platform. On Linux these are installed with your package manager and called `build-essential` or `Development Tools`. On macOS this means XCode Command Line tools and [Homebrew](https://brew.sh/).
-- You will need libusb. On Linux this is `libusb-dev` or `libusb-devel`. On macOS, this is `libusb-compat` from Homebrew.
+- You will need libusb. On Linux novacomd needs the libusb-0.1 API: `libusb-dev` (Debian/Ubuntu), `libusb-compat` (Arch), `libusb-compat-0.1-devel` (Fedora) or `libusb-compat-devel` (Void). libusb-1.0 alone is not enough. On macOS, this is `libusb-compat` from Homebrew.
 
 The installers will *try* to help you with these pre-reqs, but its always best if you get them working first!
 
@@ -126,11 +138,11 @@ This is optional, but useful for some SDK operations and device troubleshooting
 If you want to build webOS applications, you'll need the SDK. You don't strictly have to install it, but it can be helpful to have it in your path. Typically you'll install this in the same place as novacom (if you built it).
 
 - Ensure you have installed novacomd and novacom
-- Run `./install-<platform>.sh` from the `0.5` folder
+- Run `./install-<platform>.sh` from the `0.5.2` folder
 
 The SDK ships in a numbered folder that changes with each release, with a
 `Current` symlink beside it. The installer mirrors that layout where it installs
-— `/opt/PalmSDK/Current -> /opt/PalmSDK/0.5` by default — and the `palm-*`
+— `/opt/PalmSDK/Current -> /opt/PalmSDK/0.5.2` by default — and the `palm-*`
 commands it puts on your PATH point *through* `Current`. Switching or rolling
 back a version is therefore one command, with no reinstall:
 

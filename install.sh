@@ -187,55 +187,33 @@ else
     fi
     log_success "Build tools available"
 
-    # Check for libusb development headers
+    # Check for the libusb headers novacomd builds against. On Linux it uses the
+    # libusb-0.1 API (<usb.h>, -lusb), which modern distros ship as
+    # "libusb-compat" next to libusb-1.0. libusb-1.0 on its own is not enough:
+    # Arch, for one, installs it by default, and the build would fail later with
+    # a bare compiler error instead of this message.
     HAVE_USB_HEADERS=false
-    if [ -f /usr/include/libusb-1.0/libusb.h ] || [ -f /usr/include/usb.h ]; then
+    if [ -f /usr/include/usb.h ] || [ -f /usr/local/include/usb.h ]; then
+        HAVE_USB_HEADERS=true
+    elif command -v pkg-config >/dev/null 2>&1 && pkg-config --exists libusb 2>/dev/null; then
         HAVE_USB_HEADERS=true
     fi
 
-    if [ "$HAVE_USB_HEADERS" != true ] && command -v pkg-config >/dev/null 2>&1; then
-        if pkg-config --exists libusb-1.0 2>/dev/null || pkg-config --exists libusb 2>/dev/null; then
-            HAVE_USB_HEADERS=true
-        fi
-    fi
-
-    if [ "$HAVE_USB_HEADERS" != true ] && command -v dpkg >/dev/null 2>&1; then
-        if dpkg -l 2>/dev/null | grep -q "^ii.*libusb-dev"; then
-            HAVE_USB_HEADERS=true
-        fi
-    fi
-
-    if [ "$HAVE_USB_HEADERS" != true ] && command -v rpm >/dev/null 2>&1; then
-        if rpm -q libusb1-devel >/dev/null 2>&1 || rpm -q libusb-devel >/dev/null 2>&1; then
-            HAVE_USB_HEADERS=true
-        fi
-    fi
-
-    if [ "$HAVE_USB_HEADERS" != true ] && command -v pacman >/dev/null 2>&1; then
-        if pacman -Q libusb >/dev/null 2>&1; then
-            HAVE_USB_HEADERS=true
-        fi
-    fi
-
-    if [ "$HAVE_USB_HEADERS" != true ] && command -v xbps-query >/dev/null 2>&1; then
-        if xbps-query -p pkgver libusb-devel >/dev/null 2>&1 || xbps-query -p pkgver libusb-compat-devel >/dev/null 2>&1; then
-            HAVE_USB_HEADERS=true
-        fi
-    fi
-
     if [ "$HAVE_USB_HEADERS" != true ]; then
-        log_error "libusb development headers not found - required for building"
+        log_error "libusb-0.1 (libusb-compat) development headers not found - required for building novacomd"
+        log_info "novacomd needs <usb.h>; libusb-1.0 alone is not enough."
         if command -v xbps-install >/dev/null 2>&1; then
             log_info "Void: sudo xbps-install -S libusb-devel libusb-compat-devel"
         elif command -v apt-get >/dev/null 2>&1; then
             log_info "Ubuntu/Debian: sudo apt-get install libusb-dev"
         elif command -v dnf >/dev/null 2>&1; then
-            log_info "Fedora/RHEL: sudo dnf install libusb1-devel"
+            log_info "Fedora/RHEL: sudo dnf install libusb-compat-0.1-devel"
         elif command -v pacman >/dev/null 2>&1; then
-            log_info "Arch: sudo pacman -S libusb"
+            log_info "Arch: sudo pacman -S --needed base-devel libusb-compat"
         else
-            log_info "Install libusb development headers for your distro and retry"
+            log_info "Install your distro's libusb-compat (libusb-0.1) development package and retry"
         fi
+        log_info "Nothing has been installed yet."
         exit 1
     fi
 fi

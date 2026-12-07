@@ -103,7 +103,7 @@ if [ ${#FOUND_SDK_LOCATIONS[@]} -gt 0 ]; then
                 log_info "Creating backup at: $BACKUP"
                 if mv "$path" "$BACKUP"; then
                     log_success "Backup created: $BACKUP"
-                    ((REMOVED_COUNT++))
+                    REMOVED_COUNT=$((REMOVED_COUNT + 1))
                 else
                     log_error "Failed to backup $path"
                     continue
@@ -112,7 +112,7 @@ if [ ${#FOUND_SDK_LOCATIONS[@]} -gt 0 ]; then
                 log_info "Removing $path..."
                 if rm -rf "$path"; then
                     log_success "Removed $path"
-                    ((REMOVED_COUNT++))
+                    REMOVED_COUNT=$((REMOVED_COUNT + 1))
                 else
                     log_error "Failed to remove $path"
                 fi
@@ -137,7 +137,7 @@ if [ ${#FOUND_SYMLINK_LOCATIONS[@]} -gt 0 ]; then
                     CMD_NAME=$(basename "$cmd")
                     if rm -f "$cmd"; then
                         log_success "Removed $path/$CMD_NAME"
-                        ((REMOVED_COUNT++))
+                        REMOVED_COUNT=$((REMOVED_COUNT + 1))
                     else
                         log_error "Failed to remove $path/$CMD_NAME"
                     fi

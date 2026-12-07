@@ -225,8 +225,8 @@ install_deps_linux() {
                 SUDO=""
             fi
 
-            log_info "Installing gcc, make, and libusb-devel..."
-            $SUDO dnf install -y gcc make libusb-devel
+            log_info "Installing gcc, make, and libusb-compat-0.1-devel..."
+            $SUDO dnf install -y gcc make libusb-compat-0.1-devel
 
             log_success "Dependencies installed"
             ;;

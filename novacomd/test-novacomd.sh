@@ -27,14 +27,14 @@ log_info() {
 
 log_success() {
     echo -e "${GREEN}[PASS]${NC} $1"
-    ((TESTS_PASSED++))
-    ((TESTS_TOTAL++))
+    TESTS_PASSED=$((TESTS_PASSED + 1))
+    TESTS_TOTAL=$((TESTS_TOTAL + 1))
 }
 
 log_error() {
     echo -e "${RED}[FAIL]${NC} $1"
-    ((TESTS_FAILED++))
-    ((TESTS_TOTAL++))
+    TESTS_FAILED=$((TESTS_FAILED + 1))
+    TESTS_TOTAL=$((TESTS_TOTAL + 1))
 }
 
 log_warning() {
@@ -200,7 +200,7 @@ TOOLS_FOUND=0
 for tool in "${SDK_TOOLS[@]}"; do
     if command -v $tool &> /dev/null; then
         log_success "Found: $tool"
-        ((TOOLS_FOUND++))
+        TOOLS_FOUND=$((TOOLS_FOUND + 1))
     else
         log_warning "Not found: $tool"
     fi

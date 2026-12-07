@@ -144,7 +144,7 @@ original, the 0.3 constant or the 0.4 one.
 
 ## LuneOS, by name
 
-[LuneOS](https://www.webos-ports.org) is recognised the same way (after 0.5).
+[LuneOS](https://www.webos-ports.org) is recognised the same way (from 0.5.2).
 It has no `/etc/palm-build-info`; novacomd answers for it
 ([LUNEOS.md](LUNEOS.md)) from `/etc/os-release`:
 
@@ -189,7 +189,7 @@ and no restart. There are only two copies that matter:
 
 | | Path |
 |---|---|
-| **This repo** (patched) | `Current/share/jars/webos-tools.jar` → `0.5/share/jars/webos-tools.jar` |
+| **This repo** (patched) | `Current/share/jars/webos-tools.jar` → `0.5.2/share/jars/webos-tools.jar` |
 | **Installed SDK** | `<SDK_INSTALL_DIR>/Current/share/jars/webos-tools.jar` |
 
 `<SDK_INSTALL_DIR>` is whatever was chosen at install time — `/opt/PalmSDK`

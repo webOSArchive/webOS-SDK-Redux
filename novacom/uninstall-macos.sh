@@ -89,7 +89,7 @@ for path in "/usr/local/bin" "/opt/homebrew/bin" "/opt/nova/bin" "/usr/bin"; do
         log_info "Removing $path/novacom..."
         if rm -f "$path/novacom"; then
             log_success "Removed $path/novacom"
-            ((REMOVED_COUNT++))
+            REMOVED_COUNT=$((REMOVED_COUNT + 1))
         else
             log_error "Failed to remove $path/novacom"
         fi
@@ -102,7 +102,7 @@ for path in "/usr/local/bin" "/opt/homebrew/bin" "/opt/nova/bin" "/usr/bin"; do
         log_info "Removing $path/novaterm..."
         if rm -f "$path/novaterm"; then
             log_success "Removed $path/novaterm"
-            ((REMOVED_COUNT++))
+            REMOVED_COUNT=$((REMOVED_COUNT + 1))
         else
             log_error "Failed to remove $path/novaterm"
         fi

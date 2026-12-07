@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Installation script for webOS SDK
+# Installation script for webOS SDK on Linux
 # Installs the SDK framework and creates symlinks to command-line tools
 #
 
@@ -21,7 +21,7 @@ log_warning() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 # Configuration
 #
 # pwd -P resolves the physical path, which matters when this script is invoked
-# through the "Current" symlink (./Current/install-sdk-macos.sh). Without it,
+# through the "Current" symlink (./Current/install-sdk-linux.sh). Without it,
 # SDK_SOURCE would be the symlink itself and the "cp -R" below would copy the
 # *link* rather than the tree -- producing a self-referential 0.3 -> ./0.3 in
 # the install dir and still exiting 0. Resolving here also means the version is
@@ -32,7 +32,7 @@ SDK_VERSION=$(basename "$SCRIPT_DIR")
 
 # Check if running as root
 if [ "$EUID" -ne 0 ]; then
-    log_error "Please run with sudo: sudo ./install-sdk-macos.sh"
+    log_error "Please run with sudo: sudo ./install-sdk-linux.sh"
     exit 1
 fi
 
@@ -48,7 +48,7 @@ if [ ! -d "$SDK_SOURCE/share" ]; then
 fi
 
 # Count palm-* commands
-PALM_COMMANDS=$(ls -1 "$SDK_SOURCE/bin"/palm-* 2>/dev/null | wc -l | tr -d ' ')
+PALM_COMMANDS=$(ls -1 "$SDK_SOURCE/bin"/palm-* 2>/dev/null | grep -v "\.bat$" | wc -l | tr -d ' ')
 
 # Check Java requirement
 log_info "Checking Java requirement..."
@@ -57,8 +57,9 @@ if ! command -v java >/dev/null 2>&1; then
     log_error "Java not found - SDK tools require Java 8 or greater"
     echo ""
     log_info "Please install Java before continuing:"
-    echo "  - Download from: https://www.oracle.com/java/technologies/downloads/"
-    echo "  - Or install via Homebrew: brew install openjdk"
+    echo "  - Ubuntu/Debian: sudo apt-get install default-jdk"
+    echo "  - Fedora/RHEL:   sudo dnf install java-latest-openjdk"
+    echo "  - Arch:          sudo pacman -S jdk-openjdk"
     echo ""
     exit 1
 fi
@@ -79,8 +80,9 @@ if [ -z "$JAVA_VERSION" ] || [ "$JAVA_VERSION" -lt 8 ]; then
     log_error "Java version 8 or greater is required (found version $JAVA_VERSION)"
     echo ""
     log_info "Please upgrade Java before continuing:"
-    echo "  - Download from: https://www.oracle.com/java/technologies/downloads/"
-    echo "  - Or install via Homebrew: brew install openjdk"
+    echo "  - Ubuntu/Debian: sudo apt-get install default-jdk"
+    echo "  - Fedora/RHEL:   sudo dnf install java-latest-openjdk"
+    echo "  - Arch:          sudo pacman -S jdk-openjdk"
     echo ""
     exit 1
 fi
@@ -89,7 +91,7 @@ log_success "Java version $JAVA_VERSION detected (meets requirement of Java 8+)"
 
 echo ""
 echo "=========================================="
-echo "  webOS SDK Installation for macOS"
+echo "  webOS SDK Installation for Linux"
 echo "=========================================="
 echo ""
 log_info "SDK Version: $SDK_VERSION"
@@ -102,10 +104,9 @@ echo "Choose SDK installation location:"
 echo ""
 echo "  1) /opt/PalmSDK (Recommended - Coexists with legacy SDK)"
 echo "  2) /usr/local/PalmSDK (Standard for user software)"
-echo "  3) /opt/homebrew/PalmSDK (Homebrew-adjacent location)"
-echo "  4) Custom location"
+echo "  3) Custom location"
 echo ""
-read -p "Enter choice [1-4]: " sdk_choice
+read -p "Enter choice [1-3]: " sdk_choice
 
 case $sdk_choice in
     1)
@@ -115,9 +116,6 @@ case $sdk_choice in
         SDK_INSTALL_DIR="/usr/local/PalmSDK"
         ;;
     3)
-        SDK_INSTALL_DIR="/opt/homebrew/PalmSDK"
-        ;;
-    4)
         read -p "Enter custom SDK installation directory: " SDK_INSTALL_DIR
         ;;
     *)
@@ -130,11 +128,10 @@ echo ""
 echo "Choose location for palm-* command symlinks (must be in PATH):"
 echo ""
 echo "  1) /usr/local/bin (Recommended - Usually in PATH)"
-echo "  2) /opt/homebrew/bin (Homebrew standard)"
-echo "  3) Same as SDK location (${SDK_INSTALL_DIR}/bin symlinked to PATH manually)"
-echo "  4) Custom location"
+echo "  2) Same as SDK location (${SDK_INSTALL_DIR}/bin symlinked to PATH manually)"
+echo "  3) Custom location"
 echo ""
-read -p "Enter choice [1-4]: " bin_choice
+read -p "Enter choice [1-3]: " bin_choice
 
 case $bin_choice in
     1)
@@ -142,21 +139,10 @@ case $bin_choice in
         CREATE_SYMLINKS=true
         ;;
     2)
-        BIN_INSTALL_DIR="/opt/homebrew/bin"
-        CREATE_SYMLINKS=true
-        if [ ! -d "/opt/homebrew" ]; then
-            log_warning "/opt/homebrew does not exist - is Homebrew installed?"
-            read -p "Continue anyway? [y/N]: " confirm
-            if [[ ! $confirm =~ ^[Yy]$ ]]; then
-                exit 1
-            fi
-        fi
-        ;;
-    3)
         BIN_INSTALL_DIR="${SDK_INSTALL_DIR}/bin"
         CREATE_SYMLINKS=false
         ;;
-    4)
+    3)
         read -p "Enter custom bin directory: " BIN_INSTALL_DIR
         CREATE_SYMLINKS=true
         ;;
@@ -252,7 +238,7 @@ if [ "$CREATE_SYMLINKS" = true ]; then
     log_info "Creating command symlinks..."
     SYMLINK_COUNT=0
     for cmd in "$SDK_INSTALL_DIR/$SDK_VERSION/bin"/palm-*; do
-        if [ -f "$cmd" ]; then
+        if [ -f "$cmd" ] && [[ "$cmd" != *.bat ]]; then  # .bat: the Windows launchers
             CMD_NAME=$(basename "$cmd")
 
             # Backup existing file if present
@@ -267,6 +253,7 @@ if [ "$CREATE_SYMLINKS" = true ]; then
                 rm -f "$BIN_INSTALL_DIR/$CMD_NAME"
             fi
 
+            # Create symlink
             # Create symlink via Current, not the versioned path, so that
             # switching SDK versions is just a matter of repointing Current
             ln -sf "$SDK_INSTALL_DIR/Current/bin/$CMD_NAME" "$BIN_INSTALL_DIR/$CMD_NAME"
@@ -289,7 +276,7 @@ fi
 # for everything else, preserving which files are executable rather than
 # guessing.
 log_info "Setting ownership and permissions..."
-chown -R root:wheel "$SDK_INSTALL_DIR/$SDK_VERSION"
+chown -R root:root "$SDK_INSTALL_DIR/$SDK_VERSION"
 chmod -R u=rwX,go=rX "$SDK_INSTALL_DIR/$SDK_VERSION"
 # Belt and braces: these must be executable whatever the source tree looked like
 chmod 755 "$SDK_INSTALL_DIR/$SDK_VERSION/bin"/palm-*
@@ -342,38 +329,16 @@ if [ "$CREATE_SYMLINKS" = true ]; then
     else
         log_warning "$BIN_INSTALL_DIR is NOT in your PATH"
 
-        SHELL_RC=""
-        if [ -n "$ZSH_VERSION" ]; then
-            SHELL_RC="$HOME/.zshrc"
-        elif [ -n "$BASH_VERSION" ]; then
-            SHELL_RC="$HOME/.bash_profile"
-        fi
-
-        if [ -n "$SHELL_RC" ]; then
-            log_info "To add it to your PATH, run:"
-            echo ""
-            echo "  echo 'export PATH=\"\$PATH:$BIN_INSTALL_DIR\"' >> $SHELL_RC"
-            echo "  source $SHELL_RC"
-            echo ""
-        fi
+        log_info "To add it to your PATH, add this to ~/.bashrc or ~/.profile:"
+        echo ""
+        echo "  export PATH=\"\$PATH:$BIN_INSTALL_DIR\""
+        echo ""
     fi
 else
     log_warning "Commands are in: $SDK_INSTALL_DIR/$SDK_VERSION/bin"
-    log_info "To add SDK commands to your PATH, run:"
+    log_info "To add SDK commands to your PATH, add this to ~/.bashrc or ~/.profile:"
     echo ""
-    SHELL_RC=""
-    if [ -n "$ZSH_VERSION" ]; then
-        SHELL_RC="$HOME/.zshrc"
-    elif [ -n "$BASH_VERSION" ]; then
-        SHELL_RC="$HOME/.bash_profile"
-    fi
-
-    if [ -n "$SHELL_RC" ]; then
-        echo "  echo 'export PATH=\"\$PATH:$SDK_INSTALL_DIR/$SDK_VERSION/bin\"' >> $SHELL_RC"
-        echo "  source $SHELL_RC"
-    else
-        echo "  export PATH=\"\$PATH:$SDK_INSTALL_DIR/$SDK_VERSION/bin\""
-    fi
+    echo "  export PATH=\"\$PATH:$SDK_INSTALL_DIR/$SDK_VERSION/bin\""
     echo ""
 fi
 
