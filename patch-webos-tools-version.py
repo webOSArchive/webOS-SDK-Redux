@@ -28,6 +28,12 @@ not a webOS version, so for Lunacy the regex captures the word "Lunacy" as the
 "version"; that doesn't parse as a number, and readProductVersion() falls back
 to 1.5.0, which is all the tools ever ask about (see SDK-VERSION-DETECTION.md).
 
+LuneOS (https://www.webos-ports.org), the community's webOS for phones and
+tablets, is recognised the same way. It has no /etc/palm-build-info of its own;
+novacomd answers for it (LUNEOS.md) with
+
+    PRODUCT_VERSION_STRING=LuneOS 1.0
+
 No source for the jar survives, so this script rewrites the two regex string
 constants directly in the class file's constant pool. Only the CONSTANT_Utf8
 bytes change; no bytecode is touched, and the capturing-group numbering the
@@ -73,12 +79,14 @@ REPLACEMENTS = [
             # 0.3: any vendor prefix (or none) ahead of "webOS", an optional "CE"
             # and an optional "v" on the version (webOS CE 3.1.0).
             rb"^(.*?\bwebOS(?:\s+CE)?)\s+v?([^\s]+)\s*(SDK)?",
+            # 0.4: as 0.3, or "Lunacy" by name.
+            rb"^(.*?\bwebOS(?:\s+CE)?\s+v?|(?=Lunacy\b))([^\s]+)\s*(SDK)?",
         ],
-        # As 0.3, or "Lunacy" by name: the lookahead alternative leaves group 1
-        # empty and lets group 2 (the version) take the word "Lunacy" itself,
-        # which the version regex can't parse, so the device is treated as 1.5.0
-        # or later. Groups 2 and 3 keep meaning version and "SDK".
-        rb"^(.*?\bwebOS(?:\s+CE)?\s+v?|(?=Lunacy\b))([^\s]+)\s*(SDK)?",
+        # As 0.3, or "Lunacy" or "LuneOS" by name: the lookahead alternative
+        # leaves group 1 empty and lets group 2 (the version) take the name
+        # itself, which the version regex can't parse, so the device is treated
+        # as 1.5.0 or later. Groups 2 and 3 keep meaning version and "SDK".
+        rb"^(.*?\bwebOS(?:\s+CE)?\s+v?|(?=(?:Lunacy|LuneOS)\b))([^\s]+)\s*(SDK)?",
     ),
     (
         "version number",

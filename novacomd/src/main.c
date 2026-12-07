@@ -167,7 +167,7 @@ void usage(void)
 #else
 	TRACEL(LOG_ALWAYS, "  -d                  run in the background\n");
 #endif
-	TRACEL(LOG_ALWAYS, "  -A                  don't look for Lunacy devices through adb\n");
+	TRACEL(LOG_ALWAYS, "  -A                  don't look for Lunacy or LuneOS devices through adb\n");
 	TRACEL(LOG_ALWAYS, "  -L                  don't look for Luna DE on this machine\n");
 	TRACEL(LOG_ALWAYS, "  -V                  print version info\n");
 	TRACEL(LOG_ALWAYS, "  -h                  display this help\n");
@@ -301,7 +301,7 @@ void dump_device_list(SOCKET socket)
 
 	platform_mutex_unlock(&device_list_mutex);
 #if HOST
-	/* Lunacy devices found through adb, after the device's own */
+	/* Lunacy and LuneOS devices found through adb, after the device's own */
 	adb_relay_dump(socket);
 	/* Luna DE, on this machine */
 	local_relay_dump(socket);

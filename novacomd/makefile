@@ -157,7 +157,8 @@ HOSTOBJS := \
 	src/host/commands_service.o \
 	src/host/recovery.o \
 	src/host/adb_relay.o \
-	src/host/local_relay.o
+	src/host/local_relay.o \
+	src/host/luneos.o
 
 ifeq ($(HOSTOS),windows)
 HOSTOBJS += \

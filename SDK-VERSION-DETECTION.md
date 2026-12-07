@@ -133,13 +133,28 @@ lets group 2 (the "version") take the word `Lunacy` itself:
 | | |
 |---|---|
 | **Product string, 0.3** | `^(.*?\bwebOS(?:\s+CE)?)\s+v?([^\s]+)\s*(SDK)?` |
-| **Product string, now** | `^(.*?\bwebOS(?:\s+CE)?\s+v?\|(?=Lunacy\b))([^\s]+)\s*(SDK)?` |
+| **Product string, 0.4** | `^(.*?\bwebOS(?:\s+CE)?\s+v?\|(?=Lunacy\b))([^\s]+)\s*(SDK)?` |
+| **Product string, now** | `^(.*?\bwebOS(?:\s+CE)?\s+v?\|(?=(?:Lunacy\|LuneOS)\b))([^\s]+)\s*(SDK)?` |
 
 `Lunacy` doesn't parse as a number, and `readProductVersion()` already answers
 1.5.0 for a recognised product whose version doesn't parse. Every webOS string in
 the table above parses exactly as before; `LunacyX 1.0` and garbage are still
-unrecognized. Still two string constants, no bytecode; the script replaces either
-HP's original or the 0.3 constant.
+unrecognized. Still two string constants, no bytecode; the script replaces HP's
+original, the 0.3 constant or the 0.4 one.
+
+## LuneOS, by name
+
+[LuneOS](https://www.webos-ports.org) is recognised the same way (after 0.5).
+It has no `/etc/palm-build-info`; novacomd answers for it
+([LUNEOS.md](LUNEOS.md)) from `/etc/os-release`:
+
+```
+PRODUCT_VERSION_STRING=LuneOS 1.0
+```
+
+LuneOS's version is its own too, and `1.0` would read as older than 1.5.0, so
+group 2 takes the word `LuneOS`, and the device is treated as 1.5.0 or later.
+`LuneOSX 1.0` is still unrecognized.
 
 ## Applying it
 

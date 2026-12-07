@@ -19,6 +19,12 @@
  * The adb server is the one the user runs (127.0.0.1:5037, or ADB_SERVER_SOCKET /
  * ANDROID_ADB_SERVER_PORT). novacomd never starts one: with no adb server there are simply
  * no Lunacy devices. Turn the search off with -A (--no-adb).
+ *
+ * The same search finds LuneOS devices (luneos.c), which run their own adbd but no novacomd:
+ * an adb device whose /etc/os-release says ID=luneos is listed as `adb luneos`, and novacomd
+ * answers its clients itself, carrying each command out through adb's shell. Whether a device
+ * is LuneOS is asked once while it stays attached, so no other adb device is probed with a
+ * shell every few seconds, and a LuneOS device's adbd isn't asked for Lunacy's socket.
  */
 
 #include <stdio.h>
@@ -42,15 +48,20 @@
 #include "novacom.h"
 #include "../novacomd_p.h"
 #include "adb_relay.h"
+#include "luneos.h"
 
 /* The abstract socket Lunacy listens on (org.webosarchive.lunacy.card.Novacom.SOCKET). */
 #define LUNACY_SOCKET     "org.webosarchive.lunacy.novacomd"
 #define LUNACY_CONNTYPE   "adb"
 #define LUNACY_DEVTYPE    "lunacy"
+#define LUNEOS_DEVTYPE    "luneos"
 #define POLL_SECONDS      3
 #define IO_TIMEOUT_MS     3000
 #define PACKET_MAGIC      0xdecafbad
 #define SERIAL_MAX        128
+#define CHECKED_MAX       64
+
+enum { KIND_LUNACY, KIND_LUNEOS };
 
 int g_adb_relay = 1;
 
@@ -58,6 +69,7 @@ typedef struct relay {
 	struct relay *next;
 	char nduid[NOVACOM_NDUID_STRLEN];
 	char serial[SERIAL_MAX];
+	int kind;
 	SOCKET listen;
 	int port;
 	volatile int closing;
@@ -66,6 +78,16 @@ typedef struct relay {
 
 static relay_t *relays;
 static pthread_mutex_t relays_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+/* What the search has found out about each adb device while it stays attached: LuneOS with an
+ * nduid, or not LuneOS. Only the search thread uses it. */
+static struct checked {
+	char serial[SERIAL_MAX];
+	int luneos;
+	char nduid[NOVACOM_NDUID_STRLEN];
+	int seen;
+} checked[CHECKED_MAX];
+static int nchecked;
 
 /* ---- the adb server ---- */
 
@@ -107,7 +129,7 @@ static int adb_connect_server(void)
 	return fd;
 }
 
-static int write_all(int fd, const void *buf, size_t len)
+int adb_write_all(int fd, const void *buf, size_t len)
 {
 	const char *p = buf;
 	while (len > 0) {
@@ -120,7 +142,7 @@ static int write_all(int fd, const void *buf, size_t len)
 	return 0;
 }
 
-static int read_all(int fd, void *buf, size_t len)
+int adb_read_all(int fd, void *buf, size_t len)
 {
 	char *p = buf;
 	while (len > 0) {
@@ -146,33 +168,44 @@ static void set_timeout(int fd, int ms)
 	setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, (const char *)&tv, sizeof(tv));
 }
 
-/* One adb request: "%04x<request>", answered OKAY or FAIL<len><message>. */
+/* One adb request: "%04x<request>", answered OKAY (0) or FAIL<len><message> (-2); -1 if the
+ * server went away. */
 static int adb_request(int fd, const char *request)
 {
 	char head[5], status[4];
 	size_t len = strlen(request);
 	if (len > 0xffff) return -1;
 	snprintf(head, sizeof(head), "%04x", (unsigned)len);
-	if (write_all(fd, head, 4) < 0 || write_all(fd, request, len) < 0)
+	if (adb_write_all(fd, head, 4) < 0 || adb_write_all(fd, request, len) < 0)
 		return -1;
-	if (read_all(fd, status, 4) < 0)
+	if (adb_read_all(fd, status, 4) < 0)
 		return -1;
-	return memcmp(status, "OKAY", 4) == 0 ? 0 : -1;
+	return memcmp(status, "OKAY", 4) == 0 ? 0 : -2;
+}
+
+int adb_open_service(const char *serial, const char *service, int timeout_ms)
+{
+	char req[SERIAL_MAX + 32];
+	int rc, fd = adb_connect_server();
+	if (fd < 0) return -1;
+	if (timeout_ms) set_timeout(fd, timeout_ms);
+	snprintf(req, sizeof(req), "host:transport:%s", serial);
+	if (adb_request(fd, req) < 0) {
+		platform_closesocket(fd);
+		return -1;
+	}
+	if ((rc = adb_request(fd, service)) < 0) {
+		platform_closesocket(fd);
+		return rc;      /* -2: the device refused the service */
+	}
+	return fd;
 }
 
 /* A stream to Lunacy's socket on one device, or -1. */
 static int adb_open_lunacy(const char *serial, int timeout_ms)
 {
-	char req[SERIAL_MAX + 32];
-	int fd = adb_connect_server();
-	if (fd < 0) return -1;
-	if (timeout_ms) set_timeout(fd, timeout_ms);
-	snprintf(req, sizeof(req), "host:transport:%s", serial);
-	if (adb_request(fd, req) < 0 || adb_request(fd, "localabstract:" LUNACY_SOCKET) < 0) {
-		platform_closesocket(fd);
-		return -1;
-	}
-	return fd;
+	int fd = adb_open_service(serial, "localabstract:" LUNACY_SOCKET, timeout_ms);
+	return fd < 0 ? -1 : fd;
 }
 
 /* The serials of the adb devices that are ready, one per line in buf. */
@@ -183,14 +216,14 @@ static int adb_devices(char *buf, size_t size)
 	int fd = adb_connect_server();
 	if (fd < 0) return -1;
 	set_timeout(fd, IO_TIMEOUT_MS);
-	if (adb_request(fd, "host:devices") < 0 || read_all(fd, lenhex, 4) < 0) {
+	if (adb_request(fd, "host:devices") < 0 || adb_read_all(fd, lenhex, 4) < 0) {
 		platform_closesocket(fd);
 		return -1;
 	}
 	lenhex[4] = 0;
 	len = (unsigned)strtoul(lenhex, NULL, 16);
 	if (len >= size) len = size - 1;
-	if (len && read_all(fd, buf, len) < 0) {
+	if (len && adb_read_all(fd, buf, len) < 0) {
 		platform_closesocket(fd);
 		return -1;
 	}
@@ -207,7 +240,7 @@ static int read_reply(int fd, char *line, size_t size)
 	size_t i = 0;
 	while (i + 1 < size) {
 		char c;
-		if (read_all(fd, &c, 1) < 0) return -1;
+		if (adb_read_all(fd, &c, 1) < 0) return -1;
 		if (c == '\n') break;
 		line[i++] = c;
 	}
@@ -229,18 +262,18 @@ static int lunacy_nduid(const char *serial, char nduid[NOVACOM_NDUID_STRLEN])
 	int fd = adb_open_lunacy(serial, IO_TIMEOUT_MS);
 	int rc = -1;
 	if (fd < 0) return -1;
-	if (write_all(fd, cmd, strlen(cmd)) < 0 || read_reply(fd, line, sizeof(line)) < 0 || strcmp(line, "ok 0") != 0)
+	if (adb_write_all(fd, cmd, strlen(cmd)) < 0 || read_reply(fd, line, sizeof(line)) < 0 || strcmp(line, "ok 0") != 0)
 		goto done;
 	for (;;) {
 		unsigned char h[16];
 		uint32_t size, type;
-		if (read_all(fd, h, sizeof(h)) < 0 || le32(h) != PACKET_MAGIC) goto done;
+		if (adb_read_all(fd, h, sizeof(h)) < 0 || le32(h) != PACKET_MAGIC) goto done;
 		size = le32(h + 8);
 		type = le32(h + 12);
 		if (size > 4096) goto done;
 		{
 			unsigned char payload[4096];
-			if (size && read_all(fd, payload, size) < 0) goto done;
+			if (size && adb_read_all(fd, payload, size) < 0) goto done;
 			if (type == 0 && got + size < sizeof(data)) {
 				memcpy(data + got, payload, size);
 				got += size;
@@ -263,16 +296,26 @@ done:
 
 typedef struct splice_args {
 	int client;
+	int kind;
 	char serial[SERIAL_MAX];
+	char nduid[NOVACOM_NDUID_STRLEN];
 } splice_args_t;
 
-/* Copies both ways between a client and Lunacy until either end closes. */
+/* Copies both ways between a client and Lunacy until either end closes; or, for LuneOS,
+ * answers the client as the device would (luneos.c). */
 static void *splice_thread(void *arg)
 {
 	splice_args_t *a = arg;
-	int device = adb_open_lunacy(a->serial, 0);
+	int device = -1;
 	char buf[16384];
 
+	if (a->kind == KIND_LUNEOS) {
+		luneos_serve(a->client, a->serial, a->nduid);
+		platform_closesocket(a->client);
+		platform_free(a);
+		return NULL;
+	}
+	device = adb_open_lunacy(a->serial, 0);
 	if (device >= 0) {
 		struct pollfd fds[2];
 		fds[0].fd = a->client;
@@ -288,7 +331,7 @@ static void *splice_thread(void *arg)
 			for (i = 0; i < 2 && !done; i++) {
 				if (fds[i].revents & (POLLIN | POLLHUP | POLLERR)) {
 					ssize_t n = recv(fds[i].fd, buf, sizeof(buf), 0);
-					if (n <= 0 || write_all(fds[1 - i].fd, buf, n) < 0)
+					if (n <= 0 || adb_write_all(fds[1 - i].fd, buf, n) < 0)
 						done = 1;
 				}
 			}
@@ -298,14 +341,14 @@ static void *splice_thread(void *arg)
 	} else {
 		/* As a device's novacomd answers a command it can't start. */
 		const char *reply = "device not responding\n";
-		write_all(a->client, reply, strlen(reply) + 1);
+		adb_write_all(a->client, reply, strlen(reply) + 1);
 	}
 	platform_closesocket(a->client);
 	platform_free(a);
 	return NULL;
 }
 
-/* Accepts clients on one Lunacy device's port. Owns the relay; frees it once it is closing. */
+/* Accepts clients on one adb device's port. Owns the relay; frees it once it is closing. */
 static void *accept_thread(void *arg)
 {
 	relay_t *r = arg;
@@ -324,6 +367,8 @@ static void *accept_thread(void *arg)
 			a->client = c;
 			pthread_mutex_lock(&relays_mutex);
 			snprintf(a->serial, sizeof(a->serial), "%s", r->serial);
+			snprintf(a->nduid, sizeof(a->nduid), "%s", r->nduid);
+			a->kind = r->kind;
 			pthread_mutex_unlock(&relays_mutex);
 			if (pthread_create(&t, NULL, splice_thread, a) == 0) {
 				pthread_detach(t);
@@ -338,13 +383,19 @@ static void *accept_thread(void *arg)
 	return NULL;
 }
 
-static void add_relay(const char *serial, const char *nduid)
+static const char *devtype(int kind)
+{
+	return kind == KIND_LUNEOS ? LUNEOS_DEVTYPE : LUNACY_DEVTYPE;
+}
+
+static void add_relay(const char *serial, const char *nduid, int kind)
 {
 	pthread_t t;
 	relay_t *r = platform_calloc(sizeof(*r));
 	if (!r) return;
 	snprintf(r->serial, sizeof(r->serial), "%s", serial);
 	snprintf(r->nduid, sizeof(r->nduid), "%s", nduid);
+	r->kind = kind;
 	r->listen = create_listen_socket(0, g_listen_all);
 	if (r->listen == INVALID_SOCKET) {
 		platform_free(r);
@@ -352,7 +403,7 @@ static void add_relay(const char *serial, const char *nduid)
 	}
 	r->port = get_socket_port(r->listen);
 	r->seen = 1;
-	TRACEL(LOG_ALWAYS, "dev '%s' via %s type %s (adb %s)\n", nduid, LUNACY_CONNTYPE, LUNACY_DEVTYPE, serial);
+	TRACEL(LOG_ALWAYS, "dev '%s' via %s type %s (adb %s)\n", nduid, LUNACY_CONNTYPE, devtype(kind), serial);
 	pthread_mutex_lock(&relays_mutex);
 	r->next = relays;
 	relays = r;
@@ -386,6 +437,44 @@ static int have_nduid(const char *nduid)
 	return found;
 }
 
+/* The nduid novacom expects: 40 hex digits. */
+static int take_nduid(const char *text, char nduid[NOVACOM_NDUID_STRLEN])
+{
+	if (strspn(text, "0123456789abcdefABCDEF") < NOVACOM_NDUID_CHRLEN) return -1;
+	memcpy(nduid, text, NOVACOM_NDUID_CHRLEN);
+	nduid[NOVACOM_NDUID_CHRLEN] = 0;
+	return 0;
+}
+
+/* What is known of an adb device, asking it whether it is LuneOS the first time it is seen.
+ * 1 and its nduid if LuneOS, 0 if not, -1 if it couldn't be asked (asked again next time). */
+static int check_luneos(const char *serial, char nduid[NOVACOM_NDUID_STRLEN])
+{
+	char out[256];
+	int i, code;
+	for (i = 0; i < nchecked; i++) {
+		if (strcmp(checked[i].serial, serial) == 0) {
+			checked[i].seen = 1;
+			if (checked[i].luneos) snprintf(nduid, NOVACOM_NDUID_STRLEN, "%s", checked[i].nduid);
+			return checked[i].luneos;
+		}
+	}
+	code = luneos_shell_capture(serial, luneos_probe_script, out, sizeof(out), IO_TIMEOUT_MS);
+	if (code == -1) return -1;
+	/* Exit 3 is not LuneOS; an adbd without the shell protocol (-2) isn't LuneOS's either. */
+	if (code == 0 && take_nduid(out, nduid) == 0) code = 1;
+	else if (code == 3 || code == -2) code = 0;
+	else return -1;
+	if (nchecked < CHECKED_MAX) {
+		struct checked *c = &checked[nchecked++];
+		snprintf(c->serial, sizeof(c->serial), "%s", serial);
+		c->luneos = code;
+		snprintf(c->nduid, sizeof(c->nduid), "%s", code ? nduid : "");
+		c->seen = 1;
+	}
+	return code;
+}
+
 static void *search_thread(void *arg)
 {
 	static char list[16384];
@@ -396,17 +485,36 @@ static void *search_thread(void *arg)
 		pthread_mutex_lock(&relays_mutex);
 		for (r = relays; r; r = r->next) r->seen = 0;
 		pthread_mutex_unlock(&relays_mutex);
+		{
+			int i;
+			for (i = 0; i < nchecked; i++) checked[i].seen = 0;
+		}
 
 		if (adb_devices(list, sizeof(list)) == 0) {
 			for (line = strtok_r(list, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
 				char serial[SERIAL_MAX], state[32], nduid[NOVACOM_NDUID_STRLEN];
 				if (sscanf(line, "%127s %31s", serial, state) != 2 || strcmp(state, "device") != 0)
 					continue;
-				if (lunacy_nduid(serial, nduid) < 0)
-					continue;
-				if (!have_nduid(nduid))
-					add_relay(serial, nduid);
+				{
+					int luneos = check_luneos(serial, nduid);
+					int kind = KIND_LUNEOS;
+					if (luneos != 1) {
+						if (lunacy_nduid(serial, nduid) < 0)
+							continue;
+						kind = KIND_LUNACY;
+					}
+					if (!have_nduid(nduid))
+						add_relay(serial, nduid, kind);
+				}
 			}
+		}
+
+		/* Forget devices that have gone, so a device that comes back is asked again. */
+		{
+			int i, j;
+			for (i = j = 0; i < nchecked; i++)
+				if (checked[i].seen) checked[j++] = checked[i];
+			nchecked = j;
 		}
 
 		/* Devices that have gone, or whose Lunacy has stopped answering. */
@@ -441,7 +549,7 @@ void adb_relay_dump(SOCKET socket)
 	char buf[256];
 	pthread_mutex_lock(&relays_mutex);
 	for (r = relays; r; r = r->next) {
-		snprintf(buf, sizeof(buf), "%d %s %s %s\n", r->port, r->nduid, LUNACY_CONNTYPE, LUNACY_DEVTYPE);
+		snprintf(buf, sizeof(buf), "%d %s %s %s\n", r->port, r->nduid, LUNACY_CONNTYPE, devtype(r->kind));
 		send(socket, buf, strlen(buf), 0);
 	}
 	pthread_mutex_unlock(&relays_mutex);

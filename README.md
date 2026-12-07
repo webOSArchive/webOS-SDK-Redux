@@ -11,6 +11,15 @@ The SDK consists of four parts, most of which were initially distributed separat
 
 The easiest, and most common deployment will use all four parts, but you can also pick and choose based on your needs.
 
+## Since 0.5 (not yet released)
+
+- **LuneOS devices.** [LuneOS](https://www.webos-ports.org), the community's webOS for phones
+  and tablets that shipped with Android, works with every tool. novacomd finds a LuneOS device
+  through adb, lists it as `adb luneos`, and plays the device's part of novacom itself, since
+  LuneOS runs none: nothing is installed on the device. `palm-log` reads LuneOS's journal, and
+  `palm-launch` uses LuneOS's own application manager where webOS's falls short. See
+  [LuneOS](#luneos) below.
+
 ## What's new in 0.5
 
 - **Luna DE.** [Luna DE](https://github.com/webOSArchive/Lunacy/blob/luna-de/Docs/luna-de.md),
@@ -218,7 +227,7 @@ The stock SDK tools only recognize devices whose `PRODUCT_VERSION_STRING` starts
 with `Palm webOS` or `HP webOS`, so every `palm-*` command against a device
 running **webOS CE 3.1.0** failed with `unrecognized device version`. The
 `webos-tools.jar` in this repo is patched to accept modern version strings —
-webOS CE, Open webOS, and unprefixed `webOS x.y.z` — and Lunacy by name, while
+webOS CE, Open webOS, and unprefixed `webOS x.y.z` — and Lunacy and LuneOS by name, while
 still parsing every 2011-era string exactly as before.
 
 See [SDK-VERSION-DETECTION.md](SDK-VERSION-DETECTION.md) for the bug and the fix,
@@ -239,6 +248,24 @@ $ palm-log -d lunacy -f com.example.app
 ```
 
 There is nothing to set up beyond adb itself. See [LUNACY.md](LUNACY.md).
+
+## LuneOS
+
+[LuneOS](https://www.webos-ports.org) is the community's webOS for phones and tablets that
+shipped with Android. With a LuneOS device attached over adb, developer mode on, novacomd lists
+it beside any webOS device, and every tool works with it:
+
+```
+$ novacom -l
+53167 8160c5a0ff02abbdbdda41d4ec42385c58bbf874 adb luneos
+$ palm-install -d luneos com.example.app_1.0.0_all.ipk
+$ palm-log -d luneos -f com.example.app
+```
+
+Nothing is installed on the device: LuneOS has no novacomd, so the host's novacomd answers for
+it and carries each command out through adb. One difference from a TouchPad: installing a
+version that is already installed fails, so remove the app first (`palm-install -r`) or raise its
+version. See [LUNEOS.md](LUNEOS.md).
 
 ## Luna DE
 

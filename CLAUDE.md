@@ -106,8 +106,8 @@ prefix (`^(Palm|HP) webOS\s+…`), but webOS CE reports
 `PRODUCT_VERSION_STRING=webOS CE 3.1.0` — no prefix — so every command against a
 CE device died with `unrecognized device version`. Two regex constants in the
 class file's constant pool were rewritten to accept modern strings, and the
-product regex also accepts `Lunacy <version>` by name (treated as webOS 1.5 or
-later, the only distinction the tools make).
+product regex also accepts `Lunacy <version>` and `LuneOS <version>` by name
+(treated as webOS 1.5 or later, the only distinction the tools make).
 
 **If you ever replace `webos-tools.jar` with an upstream copy, the CE bug comes
 back.** Re-apply the patch:
@@ -151,6 +151,20 @@ device is unchanged. Each client connection is spliced byte for byte to Lunacy's
 socket `org.webosarchive.lunacy.novacomd`, which speaks a device's side of the protocol.
 Lunacy's `/etc/palm-build-info` says `PRODUCT_VERSION_STRING=Lunacy <version>`, which the
 jar patch recognises by name. See [LUNACY.md](LUNACY.md).
+
+## LuneOS devices
+
+The same adb search finds [LuneOS](https://www.webos-ports.org) devices (an adb device whose
+`/etc/os-release` says `ID=luneos`, asked once per attach): device type `luneos`. LuneOS runs
+its own adbd but no novacomd, so novacomd plays the device's part itself
+(`novacomd/src/host/luneos.c`): it answers each channel as a device's novacomd would and carries
+`run`/`get`/`put`/`open tty` out through adb's shell protocol v2. It also makes up what LuneOS
+lacks: `/etc/palm-build-info` (`LuneOS <VERSION_ID>`, recognised by the jar by name), the nduid
+(`/proc/nduid` if it is 40 hex digits, else SHA-1 of `androidboot.serialno`), `/var/log/messages` (the journal, in
+webOS's syslog format, console lines as LunaSysMgr's), and the application manager's
+`listApps`/`running`/`close` (asked of SAM, `com.webos.applicationManager`). Data goes to the
+client in packets of at most 16 KiB: the jar's packet reader holds 32 KiB. Test against a real
+LuneOS device; see [LUNEOS.md](LUNEOS.md).
 
 ## Novacom over TCP
 
