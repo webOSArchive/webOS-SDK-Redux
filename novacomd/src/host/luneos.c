@@ -16,8 +16,8 @@
  * Nothing is installed on the device. What LuneOS hasn't got of a webOS device is made up here,
  * so the tools need no change beyond knowing LuneOS's name:
  *
- * - `/proc/nduid` is LuneOS's nduid as nyx reports it, found when the device was found
- *   (luneos_probe_script).
+ * - `/proc/nduid` is the device's webOS Community Account device id, found when the device was
+ *   found (luneos_probe_script).
  * - `/etc/palm-build-info`, where there is none, says `PRODUCT_VERSION_STRING=LuneOS <VERSION_ID>`
  *   from /etc/os-release.
  * - `/var/log/messages`, where there is none, is the journal, in webOS's syslog format, with
@@ -94,17 +94,21 @@
 	"s/ user\\.[A-Z0-9]+ / user.notice /\n" \
 	"p'"
 
-/* Whether a device is LuneOS (exit 3 if not), and its nduid on stdout, found as LuneOS finds it:
- * `nyx-cmd DeviceInfo query nduid`, what LuneOS's own services (com.palm.systemservice's
- * deviceInfo/query, the community account service, backups) use. On Halium devices nyx makes it
- * SHA-1 of the bootloader's serial number; on mainline ones it is random, made once. Only an
- * answer of 40 hex digits counts: nyx-cmd prints an error, not an id, where a platform has no
- * nduid. Then, for images without nyx-cmd: /proc/nduid if it is 40 hex digits, else SHA-1 of the
- * bootloader's serial number (what nyx gives on Halium), else of the machine id (which LuneOS
- * may make anew each boot). */
+/* Whether a device is LuneOS (exit 3 if not), and its nduid on stdout. The nduid is the id the
+ * device's webOS Community Account knows it by, so that the SDK and the account name a device
+ * alike: com.palm.deviceprofile/getDeviceProfile's nduId (org.webosports.service.communityaccount),
+ * a keyed hash of the platform nduid that the device keeps until its next data wipe. The service
+ * starts on that call where it isn't running, and answers "" where the device has no nduid.
+ * Where there is no such service or id: the platform nduid as nyx reports it (SHA-1 of the
+ * bootloader's serial number on Halium devices, a random one made once on mainline ones), then
+ * /proc/nduid, then a SHA-1 of the bootloader's serial number, then of the machine id. Only an
+ * answer of 40 hex digits counts at each step. */
 const char luneos_probe_script[] =
 	"grep -q '^ID=luneos' /etc/os-release 2>/dev/null || exit 3; "
 	"hex40() { printf %s \"$1\" | grep -qE '^[0-9a-fA-F]{40}$'; }; "
+	"N=$(luna-send -n 1 -w 8000 luna://com.palm.deviceprofile/getDeviceProfile '{}' 2>/dev/null"
+	" | sed -n 's/.*\"nduId\":\"\\([0-9a-fA-F]*\\)\".*/\\1/p'); "
+	"if hex40 \"$N\"; then echo \"$N\"; exit 0; fi; "
 	"N=$(nyx-cmd DeviceInfo query nduid 2>/dev/null | head -n 1 | tr -d ' \\t\\r'); "
 	"if hex40 \"$N\"; then echo \"$N\"; exit 0; fi; "
 	"N=$(tr -d ' \\t\\r\\n' 2>/dev/null < /proc/nduid); "

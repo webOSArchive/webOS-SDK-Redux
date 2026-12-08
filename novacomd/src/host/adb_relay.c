@@ -57,6 +57,8 @@
 #define LUNEOS_DEVTYPE    "luneos"
 #define POLL_SECONDS      3
 #define IO_TIMEOUT_MS     3000
+/* The LuneOS check may start the account service on the device (luneos_probe_script). */
+#define PROBE_TIMEOUT_MS  10000
 #define PACKET_MAGIC      0xdecafbad
 #define SERIAL_MAX        128
 #define CHECKED_MAX       64
@@ -459,7 +461,7 @@ static int check_luneos(const char *serial, char nduid[NOVACOM_NDUID_STRLEN])
 			return checked[i].luneos;
 		}
 	}
-	code = luneos_shell_capture(serial, luneos_probe_script, out, sizeof(out), IO_TIMEOUT_MS);
+	code = luneos_shell_capture(serial, luneos_probe_script, out, sizeof(out), PROBE_TIMEOUT_MS);
 	if (code == -1) return -1;
 	/* Exit 3 is not LuneOS; an adbd without the shell protocol (-2) isn't LuneOS's either. */
 	if (code == 0 && take_nduid(out, nduid) == 0) code = 1;
