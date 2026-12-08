@@ -83,14 +83,16 @@ or different. novacomd fills them in, and only where the device hasn't got its o
   `webos-tools.jar` recognises `LuneOS` by name, as it does `Lunacy`, and treats it as webOS
   1.5 or later; see [SDK-VERSION-DETECTION.md](SDK-VERSION-DETECTION.md). Only `get` makes it
   up: `novacom run file:///bin/cat -- /etc/palm-build-info` reads the device's own file, if any.
-- **`/proc/nduid`.** LuneOS hasn't got HP's kernel, so it has no nduid. novacomd uses the
-  device's `/proc/nduid` if it holds an nduid (40 hex digits, white space aside), else a SHA-1
-  of the bootloader's serial number
-  (`androidboot.serialno` in `/proc/bootconfig`), which is the same over USB and Wi-Fi adb and
-  survives a reflash; failing that, a SHA-1 of `/etc/machine-id`, which LuneOS may make anew at
-  each boot or reflash. A real nduid on LuneOS is planned upstream; once the device has a
-  `/proc/nduid` of 40 hex digits, that is the one listed (and the device's listed nduid changes
-  once). One in any other form is passed over, so the device is still listed.
+- **`/proc/nduid`.** LuneOS has no `/proc/nduid` file, but it has an nduid: nyx reports it
+  (`nyx-cmd DeviceInfo query nduid`, also `com.palm.systemservice/deviceInfo/query`), and
+  LuneOS's own services use that one. novacomd asks nyx the same way. On Halium devices it is a
+  SHA-1 of the bootloader's serial number, so it is the same over USB and Wi-Fi adb and survives
+  a reflash; on mainline devices nyx makes a random one once. Only an answer of 40 hex digits
+  counts. For images without `nyx-cmd`, novacomd falls back to the device's `/proc/nduid` if it
+  holds 40 hex digits, else a SHA-1 of `androidboot.serialno` in `/proc/bootconfig` (the value
+  nyx gives on Halium), else a SHA-1 of `/etc/machine-id`, which LuneOS may make anew at each
+  boot or reflash. The webOS Community Account server never sees this nduid: LuneOS's account
+  service sends it a keyed hash of it instead.
 - **`/var/log/messages`.** LuneOS logs to the journal. Where the file doesn't exist, a command
   that reads it reads the journal instead, in webOS's syslog format, which is what `palm-log`
   parses: `tail [-n N] [-f] /var/log/messages` becomes `journalctl -n N [-f]`, and anything

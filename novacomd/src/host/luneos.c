@@ -16,7 +16,8 @@
  * Nothing is installed on the device. What LuneOS hasn't got of a webOS device is made up here,
  * so the tools need no change beyond knowing LuneOS's name:
  *
- * - `/proc/nduid` is the one found when the device was found (luneos_probe_script).
+ * - `/proc/nduid` is LuneOS's nduid as nyx reports it, found when the device was found
+ *   (luneos_probe_script).
  * - `/etc/palm-build-info`, where there is none, says `PRODUCT_VERSION_STRING=LuneOS <VERSION_ID>`
  *   from /etc/os-release.
  * - `/var/log/messages`, where there is none, is the journal, in webOS's syslog format, with
@@ -93,16 +94,23 @@
 	"s/ user\\.[A-Z0-9]+ / user.notice /\n" \
 	"p'"
 
-/* Whether a device is LuneOS (exit 3 if not), and its nduid on stdout: /proc/nduid where the
- * device has one that is an nduid (40 hex digits, as HP's kernel gave), else a SHA-1 of the
- * bootloader's serial number (the same over USB and Wi-Fi adb, and across reflashes), else of
- * the machine id (which LuneOS may make anew each boot). */
+/* Whether a device is LuneOS (exit 3 if not), and its nduid on stdout, found as LuneOS finds it:
+ * `nyx-cmd DeviceInfo query nduid`, what LuneOS's own services (com.palm.systemservice's
+ * deviceInfo/query, the community account service, backups) use. On Halium devices nyx makes it
+ * SHA-1 of the bootloader's serial number; on mainline ones it is random, made once. Only an
+ * answer of 40 hex digits counts: nyx-cmd prints an error, not an id, where a platform has no
+ * nduid. Then, for images without nyx-cmd: /proc/nduid if it is 40 hex digits, else SHA-1 of the
+ * bootloader's serial number (what nyx gives on Halium), else of the machine id (which LuneOS
+ * may make anew each boot). */
 const char luneos_probe_script[] =
 	"grep -q '^ID=luneos' /etc/os-release 2>/dev/null || exit 3; "
+	"hex40() { printf %s \"$1\" | grep -qE '^[0-9a-fA-F]{40}$'; }; "
+	"N=$(nyx-cmd DeviceInfo query nduid 2>/dev/null | head -n 1 | tr -d ' \\t\\r'); "
+	"if hex40 \"$N\"; then echo \"$N\"; exit 0; fi; "
 	"N=$(tr -d ' \\t\\r\\n' 2>/dev/null < /proc/nduid); "
-	"if printf %s \"$N\" | grep -qE '^[0-9a-fA-F]{40}$'; then echo \"$N\"; "
-	"else S=$(sed -n 's/^androidboot\\.serialno = \"\\(.*\\)\"$/\\1/p' /proc/bootconfig 2>/dev/null); "
-	"if [ -n \"$S\" ]; then printf %s \"$S\" | sha1sum; else sha1sum < /etc/machine-id; fi; fi";
+	"if hex40 \"$N\"; then echo \"$N\"; exit 0; fi; "
+	"S=$(sed -n 's/^androidboot\\.serialno = \"\\(.*\\)\"$/\\1/p' /proc/bootconfig 2>/dev/null); "
+	"if [ -n \"$S\" ]; then printf %s \"$S\" | sha1sum; else sha1sum < /etc/machine-id; fi";
 
 /* ---- a growing string ---- */
 

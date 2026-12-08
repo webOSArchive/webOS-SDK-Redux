@@ -160,7 +160,7 @@ its own adbd but no novacomd, so novacomd plays the device's part itself
 (`novacomd/src/host/luneos.c`): it answers each channel as a device's novacomd would and carries
 `run`/`get`/`put`/`open tty` out through adb's shell protocol v2. It also makes up what LuneOS
 lacks: `/etc/palm-build-info` (`LuneOS <VERSION_ID>`, recognised by the jar by name), the nduid
-(`/proc/nduid` if it is 40 hex digits, else SHA-1 of `androidboot.serialno`), `/var/log/messages` (the journal, in
+(`nyx-cmd DeviceInfo query nduid`, LuneOS's own; for images without it `/proc/nduid` if it is 40 hex digits, else SHA-1 of `androidboot.serialno`), `/var/log/messages` (the journal, in
 webOS's syslog format, console lines as LunaSysMgr's), and the application manager's
 `listApps`/`running`/`close` (asked of SAM, `com.webos.applicationManager`). Data goes to the
 client in packets of at most 16 KiB: the jar's packet reader holds 32 KiB. Test against a real
