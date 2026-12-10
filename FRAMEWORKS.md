@@ -81,10 +81,13 @@ listens with `document.ontouchstart`. Current engines (Chrome 56 and later, iOS 
 later) make that listener passive, so its `preventDefault()` no longer stops the browser sending
 its own mousedown, mouseup and click after the tap. Enyo got every tap twice. A popup opened
 and closed at once, and a ToggleButton flipped on and straight back off. The patch stamps the
-time on each synthesized tap and drops a trusted mousedown, mouseup, click or dblclick that
-comes within 500 ms of one, as the dispatcher's first feature, before any control sees it. A
-mouse never synthesizes a tap, so clicks are untouched. Plain DOM listeners still get the
-browser's click. On a device and in Lunacy `window.PalmSystem` is set and this code never
+time at the end of each synthesized tap, once its mouseup and click have been handled (so a
+handler that takes a while, rendering a Popup, does not use up the window), and drops a trusted
+mousedown, mouseup or click that comes within 500 ms of it, as the dispatcher's first feature,
+before any control sees it. The clock is `performance.now()` where there is one, so a wall clock
+set back cannot hold the window open. dblclick is let through: nothing synthesizes one, so the
+browser's is the only one Enyo gets, and SizeableImage (ImageView) zooms on it. A mouse never
+synthesizes a tap, so clicks are untouched. Plain DOM listeners still get the browser's click. On a device and in Lunacy `window.PalmSystem` is set and this code never
 runs. Checked in headless Chrome with real touch input through the DevTools protocol: before,
 three taps on a ToggleButton fired six changes and a Menu opened from a Button was closed again
 by the same tap; after, three changes and the Menu stays open. Mouse clicks 150 ms apart behave

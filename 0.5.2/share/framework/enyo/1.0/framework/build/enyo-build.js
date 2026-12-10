@@ -2683,16 +2683,18 @@ window.PalmSystem || (function() {
 var a = {
 mousedown: 1,
 mouseup: 1,
-click: 1,
-dblclick: 1
+click: 1
 };
 enyo.dispatcher.features.unshift(function(b) {
 var c = enyo.iphoneGesture._lastSyntheticTime;
-return Boolean(b.isTrusted && a[b.type] && c && Date.now() - c < 500);
+return Boolean(b.isTrusted && a[b.type] && c !== undefined && enyo.iphoneGesture._now() - c < 500);
 });
 }(), enyo.dispatcher.features.push(function(a) {
 enyo.iphoneGesture[a.type] && enyo.iphoneGesture[a.type](a);
 }), enyo.iphoneGesture = {
+_now: function() {
+return window.performance && performance.now ? performance.now() : Date.now();
+},
 _send: function(a, b) {
 var c = {
 type: a,
@@ -2707,7 +2709,11 @@ touchmove: function(a) {
 this._send("mousemove", a.changedTouches[0]);
 },
 touchend: function(a) {
-this._lastSyntheticTime = Date.now(), this._send("mouseup", a.changedTouches[0]), this._send("click", a.changedTouches[0]);
+try {
+this._send("mouseup", a.changedTouches[0]), this._send("click", a.changedTouches[0]);
+} finally {
+this._lastSyntheticTime = this._now();
+}
 },
 connect: function() {
 document.ontouchstart = enyo.dispatch, document.ontouchmove = enyo.dispatch, document.ontouchend = enyo.dispatch;
