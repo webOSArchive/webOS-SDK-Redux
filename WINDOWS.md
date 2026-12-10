@@ -216,6 +216,10 @@ strip -o ../windows/novacomd.exe build-novacomd/novacomd.exe
 sha256sum ../windows/novacomd.exe   # update the table above
 ```
 
+`windows/cross-build-novacomd.sh [output.exe] [stamp]` does all of the following in a Linux
+container (podman or docker, from macOS or Linux), and `build-sdk-release.sh` runs it when the
+binary is stale. By hand:
+
 Without a Windows machine, the same binary can be cross-compiled on Linux (this is
 how 0.5's was made). Install `gcc-mingw-w64-x86-64-posix`, build libusb for Windows
 (`./configure --host=x86_64-w64-mingw32 --prefix=<dir> --enable-static --disable-shared

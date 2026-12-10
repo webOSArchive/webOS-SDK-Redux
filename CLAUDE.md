@@ -320,6 +320,21 @@ and the matching Lunacy GPL source tar go up as assets of the same release, as t
 retag a release without the maintainer's go-ahead; the macOS `.pkg` assets come
 from the Mac side.
 
+## Making a release
+
+`./build-sdk-release.sh` (macOS or Debian-based Linux; `--dry-run` first) asks for the new
+version and, on a branch `release-<version>`, does what one machine can: `git mv`s the SDK folder
+and repoints `Current`, updates the docs' current-version lines (a fixed list in the script, each
+of which must match), regenerates the frameworks (`update-frameworks.sh`, `update-enyo2.sh`),
+cross-compiles `windows/novacomd.exe` if novacomd's sources moved on since the build WINDOWS.md
+records (`windows/cross-build-novacomd.sh`, podman or docker), bumps `PKG_VERSION` if the
+drivers changed since the last release and, on a Mac, builds and checks its `.pkg`. It commits
+each step and writes `release-out/<version>/CHECKLIST.md` (gitignored) for the rest: the other
+Mac's `.pkg`, the Windows wizard, Luna DE (bring Lunacy's `luna-de` up to the Lunacy revision the
+frameworks came from, build every target, attach), the README's notes, device tests and
+publishing. It never merges, tags, pushes or publishes. If the docs change shape and a
+version line stops matching, update the script's list.
+
 ## SDK command-line tools
 
 All tools live in `Current/bin/` and follow the `palm-*` convention. They are
