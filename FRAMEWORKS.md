@@ -34,8 +34,10 @@ applied with no fuzz; a patch that no longer applies stops the script.
 A patch made here for Lunacy's series, before Lunacy has it, goes in `lunacy-pending/enyo-1.0/`
 under the name it will have there. The script applies it after Lunacy's series and names it in
 the `NOTICE`; once Lunacy carries a patch of that name, the script applies Lunacy's copy, skips
-this one and says to delete it. Pending now: **0019-duplicate-taps** and
-**0020-border-image-needs-style** (below), both from Papyrus. 0018 (below) is in Lunacy's series now.
+this one and says to delete it. This is how a fix any project makes to the frameworks reaches
+the rest: one SDK, no splinters (codepoet, 2026-12-10); Lunacy's `fetch-assets.sh` lists what is
+waiting here. Pending now: nothing. 0018 (LuneOS) and 0019 and 0020 (Papyrus) came this way and
+are in Lunacy's series (0019 and 0020 since Lunacy 4eb8cb6b, 2026-12-10).
 
 0.3 shipped the copy from HP's 3.0.5 SDK. Its built `enyo-build.js` is byte-identical to the
 TouchPad's, but it lacked the device's localized `resources/` folders and some of its
