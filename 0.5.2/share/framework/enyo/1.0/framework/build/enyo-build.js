@@ -2679,7 +2679,18 @@ return this.ctor.publishedList = a;
 // compatibility/webkitGesture.js
 
 enyo.requiresWindow(function() {
-window.PalmSystem || (enyo.dispatcher.features.push(function(a) {
+window.PalmSystem || (function() {
+var a = {
+mousedown: 1,
+mouseup: 1,
+click: 1,
+dblclick: 1
+};
+enyo.dispatcher.features.unshift(function(b) {
+var c = enyo.iphoneGesture._lastSyntheticTime;
+return Boolean(b.isTrusted && a[b.type] && c && Date.now() - c < 500);
+});
+}(), enyo.dispatcher.features.push(function(a) {
 enyo.iphoneGesture[a.type] && enyo.iphoneGesture[a.type](a);
 }), enyo.iphoneGesture = {
 _send: function(a, b) {
@@ -2696,7 +2707,7 @@ touchmove: function(a) {
 this._send("mousemove", a.changedTouches[0]);
 },
 touchend: function(a) {
-this._send("mouseup", a.changedTouches[0]), this._send("click", a.changedTouches[0]);
+this._lastSyntheticTime = Date.now(), this._send("mouseup", a.changedTouches[0]), this._send("click", a.changedTouches[0]);
 },
 connect: function() {
 document.ontouchstart = enyo.dispatch, document.ontouchmove = enyo.dispatch, document.ontouchend = enyo.dispatch;

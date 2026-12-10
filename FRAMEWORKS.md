@@ -32,7 +32,8 @@ applied with no fuzz; a patch that no longer applies stops the script.
 A patch made here for Lunacy's series, before Lunacy has it, goes in `lunacy-pending/enyo-1.0/`
 under the name it will have there. The script applies it after Lunacy's series and names it in
 the `NOTICE`; once Lunacy carries a patch of that name, the script applies Lunacy's copy, skips
-this one and says to delete it. Pending now: **0018-password-input-reveal** (below).
+this one and says to delete it. Pending now: **0019-duplicate-taps** and
+**0020-border-image-needs-style** (below), both from Papyrus. 0018 (below) is in Lunacy's series now.
 
 0.3 shipped the copy from HP's 3.0.5 SDK. Its built `enyo-build.js` is byte-identical to the
 TouchPad's, but it lacked the device's localized `resources/` folders and some of its
@@ -71,6 +72,36 @@ converted `inputType: "password"` field, one in a RowGroup and `setRevealable` a
 Lunacy show the control where a TouchPad shows a plain masked field (codepoet's call: a future
 webOS release takes it). The check page is Lunacy's
 [LunaRuntimes/enyo-1.0/checks/0018-check.html](https://github.com/webOSArchive/Lunacy/blob/main/LunaRuntimes/enyo-1.0/checks/0018-check.html).
+
+**0019, one tap is one tap again** (from Papyrus, the webOS Archive ePub reader). Off a webOS
+device, Enyo turns touches into mouse events itself (`compatibility/webkitGesture.js`) and
+listens with `document.ontouchstart`. Current engines (Chrome 56 and later, iOS Safari 15.4 and
+later) make that listener passive, so its `preventDefault()` no longer stops the browser sending
+its own mousedown, mouseup and click after the tap. Enyo got every tap twice. A popup opened
+and closed at once, and a ToggleButton flipped on and straight back off. The patch stamps the
+time on each synthesized tap and drops a trusted mousedown, mouseup, click or dblclick that
+comes within 500 ms of one, as the dispatcher's first feature, before any control sees it. A
+mouse never synthesizes a tap, so clicks are untouched. Plain DOM listeners still get the
+browser's click. On a device and in Lunacy `window.PalmSystem` is set and this code never
+runs. Checked in headless Chrome with real touch input through the DevTools protocol: before,
+three taps on a ToggleButton fired six changes and a Menu opened from a Button was closed again
+by the same tap; after, three changes and the Menu stays open. Mouse clicks 150 ms apart behave
+the same in both. Papyrus has shipped the same filter on Android since 1.7.1.
+
+**0020, border images draw in a current engine** (Lunacy's `AppServer.borderImageNeedsStyle`,
+made once in the files). 2011 WebKit drew `-webkit-border-image` whatever the `border-style`;
+a current engine computes the border width to 0 when the style is `none`, so the image is not
+drawn. Onyx draws its buttons, toggles, radio groups, row groups and popups with border images,
+and in a desktop preview they came out as flat boxes or not at all. Every rule that sets
+`-webkit-border-image` to an image also gets `border-style: solid; border-color: transparent`:
+559 rules in 77 stylesheets (`build/`, `source/` and `lib/`). Lunacy already does exactly this to
+every stylesheet it serves, so it changes nothing there, and in Chrome a page drawn from the
+patched files matches one drawn through Lunacy's rewrite pixel for pixel. Checked in headless
+Chrome, Safari and Firefox. Chrome and Safari now draw every Onyx control as the TouchPad does.
+Firefox improves but still needs the unprefixed `border-image` with `fill` (not done here). The
+patch was made by script, with Lunacy's own two regular expressions. An app's own stylesheets
+are not covered; Lunacy still rewrites those, and a desktop preview of an app that styles with
+border images needs the same two declarations.
 
 ## Mojo (submission 506)
 

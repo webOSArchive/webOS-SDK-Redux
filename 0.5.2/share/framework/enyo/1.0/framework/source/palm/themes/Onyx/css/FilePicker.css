@@ -2,6 +2,8 @@
 	width: 450px;
 	border-width: 24px;
 	-webkit-border-image: url(../images/filepicker.png) 25 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-filepicker-container {
@@ -18,25 +20,35 @@
 	border-width: 14px;
 	-webkit-border-image: url(../images/dialog-group-unlabeled.png) 14 14 repeat repeat;
 	margin: 8px 0;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-filepicker-mainview .enyo-group.labeled {
 	border-width: 36px 14px 14px 14px;
 	-webkit-border-image: url(../images/dialog-group-labeled.png) 36 14 14 14 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-filepicker {
 		-webkit-border-image: url(../images-1.5/filepicker.png) 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-filepicker-mainview .enyo-group,
 	.enyo-filepicker-mainview .group {
 		-webkit-border-image: url(../images-1.5/modaldialog-group-unlabeled.png) 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-filepicker-mainview .enyo-group.labeled {
 		-webkit-border-image: url(../images-1.5/modaldialog-group-labeled.png) 54 21 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 

@@ -116,6 +116,8 @@
 .dialpadbutton-top-middle.enyo-button-down,
 .dialpadbutton-top-left.enyo-button-down  {
 	-webkit-border-image: url(../images/pin-key-highlight.png) 1 0 1 0;
+	border-style: solid;
+	border-color: transparent;
 }
 .dialpadbutton-left.enyo-button-down,
 .dialpadbutton-middle.enyo-button-down,
@@ -140,14 +142,20 @@
 	height: 66px;
 	border-width: 0 26px;
 	-webkit-border-image: url(images/dial-button.png) 0 26 132 26 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .dial-button.enyo-button-down {
 	-webkit-border-image: url(images/dial-button.png) 132 26 0 26 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .dial-button.enyo-button-disabled {
 	-webkit-border-image: url(images/dial-button.png) 66 26 66 26 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .pin-menu-button {
@@ -156,10 +164,14 @@
 	border-width: 0 25px 0 25px;
 	font-size: 16px;
 	color: white;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .pin-menu-button.enyo-button-down {
 	-webkit-border-image: url(images/pin-menu-button-tall.png) 60 25 0 25 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .pinCardBackground {

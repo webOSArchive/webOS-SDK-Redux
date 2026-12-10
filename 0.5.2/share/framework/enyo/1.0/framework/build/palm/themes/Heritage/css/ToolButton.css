@@ -24,16 +24,24 @@
 
 .enyo-tool-button, .enyo-tool-button.enyo-tool-button-captioned {
 	-webkit-border-image: url(../images/palm-menu-button.png) 0 25 200 25;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-tool-button.enyo-button-down {
 	-webkit-border-image: url(../images/palm-menu-button.png) 50 25 150 25;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-tool-button.enyo-button-depressed {
 	-webkit-border-image: url(../images/palm-menu-button.png) 100 25 100 25;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-tool-button.enyo-button-depressed.enyo-button-down {
 	-webkit-border-image: url(../images/palm-menu-button.png) 150 25 50 25;
+	border-style: solid;
+	border-color: transparent;
 }

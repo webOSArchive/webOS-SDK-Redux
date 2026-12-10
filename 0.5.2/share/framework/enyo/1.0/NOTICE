@@ -4,3 +4,4 @@ github.com/webOSArchive/Lunacy). Enyo itself is Apache 2.0 (Hewlett-Packard;
 github.com/enyojs/enyo-1.0). The libraries and localized resources HP shipped on the device and
 never released with the source (lib/networkproxy among them) are Palm/HP's, distributed as
 abandonware, like Mojo.
+Also applied, made for Lunacy's series and not yet in it (lunacy-pending/enyo-1.0 in the SDK): 0019-duplicate-taps.patch 0020-border-image-needs-style.patch.

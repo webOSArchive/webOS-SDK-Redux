@@ -5,6 +5,8 @@
 	-webkit-border-image: url(../images/progress-item.png) 12 0 12 0 repeat repeat;
 	-webkit-box-sizing: border-box;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-bar-item-inner {
@@ -14,6 +16,8 @@
 	border-width: 0 8px 0 0;
 	position:absolute;
 	-webkit-border-image: url(../images/progress-item-inner.png) 0 8 0 0 repeat stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-bar-item-client {
@@ -24,8 +28,12 @@
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-progress-bar-item {
 		-webkit-border-image: url(../images-1.5/progress-item.png) 18 0 18 0 stretch repeat;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-progress-bar-item-inner {
 		-webkit-border-image: url(../images-1.5/progress-item-inner.png) 0 12 0 0 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}	
 }

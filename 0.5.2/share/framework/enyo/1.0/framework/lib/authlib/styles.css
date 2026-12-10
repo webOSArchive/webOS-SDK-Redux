@@ -64,6 +64,8 @@
 	position: fixed;
 	top: 0px;
 	z-index: 120;
+	border-style: solid;
+	border-color: transparent;
 }
 .dialpad-container{
 		background: url(../authlib/images/pin-grid.png) left top no-repeat;

@@ -4,6 +4,8 @@
 	border-bottom: 2px;
 	padding: 10px 7px 10px 5px;
 	font-size: 18px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-appmenu-item.enyo-held {
@@ -19,6 +21,8 @@
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-appmenu-item.enyo-item { 
 		-webkit-border-image: url(../images-1.5/appmenu-divider.png) 0 0 3 0 stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-appmenu-item.enyo-held {

@@ -8,6 +8,8 @@
 	top: -2px;
 	left: 4px;
 	min-width: 210px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-appmenu-inner {
@@ -26,6 +28,8 @@
 .enyo-appmenu .enyo-item {
 	-webkit-border-image: url(../images/system-menu-item-divider.png) 1 0 1 0 stretch;
 	border-bottom: 0px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-appmenu .enyo-item.enyo-first, .enyo-appmenu .enyo-item.enyo-single {
