@@ -1,0 +1,10 @@
+Enyo 2.5.1.1 with Onyx and Layout, from webOSArchive's maintained forks, branch 2.5-webosarchive:
+
+  enyo/        github.com/webOSArchive/enyo2 at d11af0a1
+  lib/onyx/    github.com/webOSArchive/enyo2-onyx at f7c6ba4c
+  lib/layout/  github.com/webOSArchive/enyo2-layout at 33c4b3a1
+
+Copied by update-enyo2.sh, without the node_modules/.bin links. This is a copy for reference
+and for apps that build from the SDK: fix Enyo 2 in the forks, which the Enyo 2 apps take as
+git submodules, then re-run the script. Enyo, Onyx and Layout are Apache 2.0, copyright LG
+Electronics (github.com/enyojs).

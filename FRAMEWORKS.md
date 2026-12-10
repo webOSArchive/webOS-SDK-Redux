@@ -1,5 +1,9 @@
 # The SDK's Enyo and Mojo
 
+This covers Enyo 1.0 and Mojo, webOS's own frameworks. Enyo 2, which apps bundle rather than
+take from the OS, and which the SDK holds as a copy of webOSArchive's forks, is at the end:
+[Enyo 2.5](#enyo-25).
+
 The frameworks under `Current/share/framework/` are what the SDK's samples and templates load
 when you open them in a desktop browser. An app on a device doesn't use them: a TouchPad, a Pre
 or [Lunacy](https://github.com/webOSArchive/Lunacy) gives an app the framework the OS carries.
@@ -158,3 +162,53 @@ close their `mojo.js` script tag XHTML-style (`<script … />`), which an HTML p
 unclosed tag that swallows the rest of the head, and they load the framework from the device
 path `/usr/palm/frameworks/mojo/mojo.js`. Lunacy handles both with serve-time transforms; a
 preview server for the SDK would have to do the same.
+
+## Enyo 2.5
+
+`share/framework/enyo/2.5/` is Enyo 2.5.1.1 with Onyx and Layout. Unlike Enyo 1.0, it isn't
+taken from the OS: an app bundles it, and webOSArchive's Enyo 2 apps (Check Mate, FeedSpider 2,
+Claude Chat, and the [enyo2-bootplate](https://github.com/webOSArchive/enyo2-bootplate) new ones
+start from) run it on legacy webOS, LuneOS, Android and the web. It is in the SDK so the SDK
+holds every framework webOS apps are written in, for reading as much as for building: its
+source, its samples (`enyo/samples`, `lib/onyx/samples`, each Layout kind's `samples/`) and its
+build tools.
+
+**It is maintained elsewhere, and flows one way.** Enyo 1.0's source of truth is the TouchPad
+plus Lunacy's series, and fixes from any project come back here first. Enyo 2's is
+webOSArchive's forks: [enyo2](https://github.com/webOSArchive/enyo2),
+[enyo2-onyx](https://github.com/webOSArchive/enyo2-onyx) and
+[enyo2-layout](https://github.com/webOSArchive/enyo2-layout), branch `2.5-webosarchive` (each
+fork's default). The apps take those as git submodules, and the SDK takes a copy:
+
+```bash
+./update-enyo2.sh                # clone the branch from GitHub
+./update-enyo2.sh .. [ref]       # or use clones at ../enyo2, ../enyo2-onyx, ../enyo2-layout
+```
+
+It copies the three trees as they are at one commit, with nothing patched, and records the
+commits in `NOTICE`. Given local clones, it refuses a commit that isn't pushed. So a fix to Enyo
+2 goes on the fork's branch, the apps move their submodules (`git submodule update --remote`),
+and then this script is re-run and the result committed. Never edit the copy here.
+
+The layout is an app's: `enyo/` beside `lib/onyx` and `lib/layout`, because Enyo finds `$lib` at
+`$enyo/../lib`. So the samples open as they are (checked served from a local web server), and an
+app can build from this copy by putting the same three folders in place of its own. Copied that
+way, Check Mate's build is byte-identical to its build from the submodules. The copy is whole,
+build tools and their `node_modules` included (about 15 MB), except npm's `node_modules/.bin`
+links, which the tools don't use and which git on Windows would turn into text files. Enyo's own
+`.bat` files stay as upstream committed them, with LF line endings, unlike the SDK's CRLF
+launchers.
+
+What the forks add to upstream's `2.5.1-release`, each made once and taken from an app that had
+carried it in its own copy:
+
+| Fork commit | Change | From |
+|---|---|---|
+| enyo2 `65e145db` | Build tools: uglify-js 2.2.5 → 2.8.29 (an older one could minify code into different logic), shelljs 0.2.6 → 0.8.5, grunt and the other test-only devDependencies gone | Check Mate |
+| enyo2 `1b200a02` | The minifier's `walker.js` moved out of `node_modules`, where an app ignoring `node_modules/` lost it and its builds failed | FeedSpider 2 |
+| enyo2 `d11af0a1` | `enyo.xhr` honours `mozSystem`/`mozAnon` given in `xhrFields`, the only way `enyo.Ajax` can pass them, so cross-origin requests work on Firefox OS | FeedSpider 2 |
+
+Each fork's `master` is upstream's later 2.6/2.7 line, which these apps don't use.
+[enyo-webos](https://github.com/webOSArchive/enyo-webos) (enyojs's Enyo 2 library of
+webOS-specific kinds and APIs, last changed upstream in 2016) is not included: no app uses it,
+and it is kept only as an archive.

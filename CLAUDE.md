@@ -35,6 +35,7 @@ below, which is the one place that distinction has bitten us.
     ├── documentation/        # API and SDK documentation
     ├── framework/
     │   ├── enyo/1.0/         # Enyo framework
+    │   ├── enyo/2.5/         # Enyo 2 + Onyx + Layout (copy of webOSArchive's forks)
     │   └── mojo/506/         # Mojo framework
     ├── jars/                 # webos-tools.jar, worm.jar
     └── samplecode/
@@ -355,7 +356,8 @@ novacom -w run file://bin/cat -- /etc/palm-build-info
 
 ## Application frameworks
 
-**Both are generated, not hand-edited.** `update-frameworks.sh` builds them from the
+**All are generated, not hand-edited.** Enyo 2.5 comes from its own script and forks (below).
+For Enyo 1.0 and Mojo, `update-frameworks.sh` builds them from the
 reference TouchPad's own trees plus Lunacy's patch series, and each records the Lunacy
 revision in its `NOTICE`; see [FRAMEWORKS.md](FRAMEWORKS.md). Change a patch in Lunacy and
 re-run the script, rather than editing files under `share/framework/`. A patch made here before
@@ -384,6 +386,23 @@ Templates in `Current/share/samplecode/enyo/templates/`:
 
 Located at `Current/share/framework/mojo/506/`. The older framework, retained
 for backward compatibility.
+
+### Enyo 2.5 (apps that run beyond webOS)
+
+Located at `Current/share/framework/enyo/2.5/`: `enyo/`, `lib/onyx/`, `lib/layout/`, laid out as
+an app lays them out, since Enyo 2 finds `$lib` at `$enyo/../lib`. Not webOS's own: apps bundle
+it, and webOSArchive's Enyo 2 apps (Check Mate, FeedSpider 2, Claude Chat, enyo2-bootplate) run
+it on legacy webOS, LuneOS, Android and the web. Still `enyo.kind()`, but not Enyo 1.0's API:
+dependencies are listed in `package.js` (`enyo.depends()`, with `$lib/...` paths), widgets are
+Onyx's (`onyx.Button`, `onyx.Toolbar`) and Layout's (`enyo.FittableRows`, `enyo.Panels`), and
+`enyo/tools/deploy.js` builds an app (`build/enyo.js`, `build/app.js`). Samples are in
+`enyo/samples`, `lib/onyx/samples` and each Layout kind's `samples/`.
+
+It is a copy, and changes flow one way. Enyo 2 is maintained in the forks
+`webOSArchive/enyo2`, `enyo2-onyx` and `enyo2-layout`, branch `2.5-webosarchive`, which the
+apps take as git submodules. Fix it there, then run `./update-enyo2.sh` (from GitHub, or `..`
+for local clones) and commit; never edit the copy. `NOTICE` records the commits. See
+[FRAMEWORKS.md](FRAMEWORKS.md#enyo-25).
 
 ## Application structure
 
@@ -467,6 +486,7 @@ standard way to declare dependencies in an Enyo app.
 - PalmSDK Redux: 0.5.2
 - SDK tools: 3.0.5b38 (`palm-install --version`)
 - Enyo framework: 1.0
+- Enyo 2: 2.5.1.1 with Onyx and Layout, from webOSArchive's forks
 - Mojo framework: 506
 - PDK: symbols only, from the OEM 3.0.5.676 `palmpdk.pkg` (no toolchains)
 - novacom / novacomd: built from source in this repo; `novacom -V` reports a
