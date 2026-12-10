@@ -26,6 +26,8 @@
 	-webkit-border-image: url(../images/slider.png) 0 4 0 4 repeat repeat;
 	margin: 22px 25px 21px;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-slider-inner {

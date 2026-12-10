@@ -8,11 +8,15 @@
 
 .enyo-input.enyo-input-focus {
 	-webkit-border-image: url(../images/input-focus.png) 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-input.enyo-input-focus {
 		-webkit-border-image: url(../images-1.5/input-focus.png) 21 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -63,12 +67,16 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	padding-bottom: 12px;
 	border-width: 14px 14px 2px 14px;
 	-webkit-border-image: url(../images/input-first-focus.png) 14 14 2 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-last.enyo-input.enyo-input-focus, .enyo-last > .enyo-input.enyo-input-focus {
 	padding-top: 12px;
 	border-width: 2px 14px 14px 14px;
 	-webkit-border-image: url(../images/input-last-focus.png) 2 14 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 /* NOTE: .enyo-middle is a boxy input type automatically applied when the input is the middle item in a group
@@ -78,17 +86,25 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	background-color: transparent;
 	border-width: 14px;
 	-webkit-border-image: url(../images/input-middle-focus.png) 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-first.enyo-input.enyo-input-focus, .enyo-first > .enyo-input.enyo-input-focus {
 		-webkit-border-image: url(../images-1.5/input-first-focus.png) 21 21 3 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-last.enyo-input.enyo-input-focus, .enyo-last > .enyo-input.enyo-input-focus {
 		-webkit-border-image: url(../images-1.5/input-last-focus.png) 3 21 21 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-box-input.enyo-input.enyo-input-focus, .enyo-middle.enyo-input.enyo-input-focus, .enyo-middle > .enyo-input.enyo-input-focus {
 		-webkit-border-image: url(../images-1.5/input-middle-focus.png) 21 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 }

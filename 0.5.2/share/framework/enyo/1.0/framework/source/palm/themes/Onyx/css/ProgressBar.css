@@ -4,6 +4,8 @@
 	-webkit-border-image: url(../images/progress-bar.png) 0 4 0 4 repeat repeat;
 	-webkit-box-sizing: border-box;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-bar-inner {
@@ -13,15 +15,21 @@
 	position: absolute;
 	z-index:10; /* for progressSlider altBarPosition */
 	-webkit-border-image: url(../images/progress-bar-inner.png) 0 4 0 4 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 } 
 
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-progress-bar {
 		-webkit-border-image: url(../images-1.5/progress-bar.png) 0 6 0 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-progress-bar-inner {
 		-webkit-border-image: url(../images-1.5/progress-bar-inner.png) 0 6 0 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 

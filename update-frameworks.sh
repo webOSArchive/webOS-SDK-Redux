@@ -26,13 +26,20 @@ for d in "$TP/enyo-0.10/framework" "$TP/mojo/submissions/506" "$LUNACY/LunaRunti
     [ -d "$d" ] || { echo "update-frameworks: $d not found" >&2; exit 1; }
 done
 LUNACY_REV=$(git -C "$LUNACY" rev-parse --short HEAD 2>/dev/null || echo unknown)
+# GNU patch, by whichever name the machine has it, as Lunacy's fetch-assets.sh does: a Mac's
+# own patch answers its "Unreversed patch detected! Ignore -R?" prompt itself, so the
+# already-applied checks below (patch -R --dry-run) passed on a file the patch wasn't in, and
+# Mojo 0003 was silently left out. Homebrew's GNU patch is gpatch.
+PATCH=patch; patch --follow-symlinks --version >/dev/null 2>&1 || PATCH=gpatch
+command -v $PATCH >/dev/null 2>&1 ||
+    { echo "update-frameworks: needs GNU patch (no $PATCH); on a Mac: brew install gpatch" >&2; exit 1; }
 
 # ---- Enyo: the TouchPad's tree, then Lunacy's series ----
 rm -rf "$F/enyo/1.0"
 mkdir -p "$F/enyo"
 cp -RL "$TP/enyo-0.10" "$F/enyo/1.0"
 for p in "$LUNACY"/LunaRuntimes/enyo-1.0/patches/*.patch; do
-    (cd "$F/enyo/1.0" && patch -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
+    (cd "$F/enyo/1.0" && $PATCH -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
         { echo "update-frameworks: $(basename "$p") does not apply to the TouchPad's Enyo" >&2; exit 1; }
     echo "enyo: applied $(basename "$p")"
 done
@@ -46,7 +53,7 @@ for p in "$HERE"/lunacy-pending/enyo-1.0/*.patch; do
         echo "enyo: $(basename "$p") is in Lunacy's series now; delete lunacy-pending's copy"
         continue
     fi
-    (cd "$F/enyo/1.0" && patch -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
+    (cd "$F/enyo/1.0" && $PATCH -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
         { echo "update-frameworks: lunacy-pending's $(basename "$p") does not apply to the TouchPad's Enyo" >&2; exit 1; }
     echo "enyo: applied $(basename "$p") (pending in Lunacy)"
     PENDING="$PENDING $(basename "$p")"
@@ -88,11 +95,11 @@ for name in 0003-scene-fills-its-scroller 0005-dashboard-count-on-one-line; do
     [ -e "$p" ] || continue
     # The patch names submissions/506/...; here the submission is the folder itself. Files that
     # aren't links on the device aren't refreshed on each run, so one already applied is left alone.
-    if (cd "$M" && patch -p3 -R --dry-run --silent --fuzz=0 < "$p" >/dev/null 2>&1); then
+    if (cd "$M" && $PATCH -p3 -R --dry-run --silent --fuzz=0 < "$p" >/dev/null 2>&1); then
         echo "mojo: $name already applied"
         continue
     fi
-    (cd "$M" && patch -p3 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
+    (cd "$M" && $PATCH -p3 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
         { echo "update-frameworks: $name does not apply to the SDK's Mojo" >&2; exit 1; }
     echo "mojo: applied $name"
 done
@@ -102,11 +109,11 @@ done
 # place is left alone.
 for p in "$LUNACY"/LunaRuntimes/mojo/sdk-patches/*.patch; do
     [ -e "$p" ] || continue
-    if (cd "$M" && patch -p1 -R --dry-run --silent --fuzz=0 < "$p" >/dev/null 2>&1); then
+    if (cd "$M" && $PATCH -p1 -R --dry-run --silent --fuzz=0 < "$p" >/dev/null 2>&1); then
         echo "mojo: $(basename "$p") already applied"
         continue
     fi
-    (cd "$M" && patch -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
+    (cd "$M" && $PATCH -p1 --forward --silent --fuzz=0 --no-backup-if-mismatch < "$p") ||
         { echo "update-frameworks: $(basename "$p") does not apply to the SDK's Mojo" >&2; exit 1; }
     echo "mojo: applied $(basename "$p")"
 done

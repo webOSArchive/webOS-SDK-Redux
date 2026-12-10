@@ -36,6 +36,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-image: url(../images/roundy-shadow-top.png) 14 14 3 14;
 	-webkit-border-image: url(../images/roundy-shadow-top.png) 14 14 3 14;
 	-moz-border-image: url(../images/roundy-shadow-top.png) 14 14 3 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .rounded.enyo-last > .enyo-flat-shadow {
@@ -44,6 +46,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-image: url(../images/roundy-shadow-bottom.png) 3 14 14 14;
 	-webkit-border-image: url(../images/roundy-shadow-bottom.png) 3 14 14 14;
 	-moz-border-image: url(../images/roundy-shadow-bottom.png) 3 14 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .rounded.enyo-single > .enyo-flat-shadow {
@@ -51,6 +55,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-image: url(../images/roundy-shadow.png) 14 14;
 	-webkit-border-image: url(../images/roundy-shadow.png) 14 14;
 	-moz-border-image: url(../images/roundy-shadow.png) 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 
@@ -61,6 +67,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-image: url(../images/flat-shadow.png) 14 14;
 	-webkit-border-image: url(../images/flat-shadow.png) 14 14;
 	-moz-border-image: url(../images/flat-shadow.png) 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-roundy-shadow-top {
@@ -70,6 +78,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-image: url(../images/roundy-shadow-top.png) 14 14 3 14;
 	-webkit-border-image: url(../images/roundy-shadow-top.png) 14 14 3 14;
 	-moz-border-image: url(../images/roundy-shadow-top.png) 14 14 3 14;
+	border-style: solid;
+	border-color: transparent;
 }	
 		
 .enyo-roundy-shadow-top-inner {
@@ -83,6 +93,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-image: url(../images/roundy-shadow-bottom.png) 3 14 14 14;
 	-webkit-border-image: url(../images/roundy-shadow-bottom.png) 3 14 14 14;
 	-moz-border-image: url(../images/roundy-shadow-bottom.png) 3 14 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-roundy-shadow-bottom-inner {

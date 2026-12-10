@@ -13,7 +13,9 @@
 	-webkit-transition-property: opacity, -webkit-tranform;
 	-webkit-transition-duration: 0.5s, 0.5s;
 	-webkit-transform: translateY(-100%);
-	*/
+	*/;
+	border-style: solid;
+	border-color: transparent;
 }
 
 /*
@@ -32,5 +34,7 @@
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-popup.enyo-appmenu {
 		-webkit-border-image: url(../images-1.5/appmenu.png) 18 36 30 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }

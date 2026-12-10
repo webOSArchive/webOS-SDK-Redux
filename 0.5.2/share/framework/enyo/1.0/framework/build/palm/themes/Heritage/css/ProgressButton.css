@@ -5,6 +5,8 @@
 	-webkit-box-sizing: border-box;
 	color: white;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-button-inner {
@@ -13,6 +15,8 @@
 	border-width: 0 25px;
 	position: absolute;
 	-webkit-border-image: url(../images/progress-button-inner.png) 0 25 0 25 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-button-client {

@@ -14,19 +14,27 @@
 	margin: 3px;
 	color: #292929;
 	background-color: rgba(255,255,255,0.8);
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-button.enyo-button-down, .enyo-button.enyo-button-depressed {
 	-webkit-border-image: url(../images/button-down.png) 4 4 4 4 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-button {
 		-webkit-border-image: url(../images-1.5/button-up.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-button.enyo-button-down, .enyo-button.enyo-button-depressed {
 		-webkit-border-image: url(../images-1.5/button-down.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 

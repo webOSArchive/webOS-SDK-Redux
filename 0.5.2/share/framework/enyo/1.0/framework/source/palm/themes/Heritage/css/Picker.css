@@ -10,6 +10,8 @@
 	font-size: inherited;
 	border-width: 19px;
 	-webkit-border-image: url(../images/popup-picker.png) 19;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-picker-item-selected {

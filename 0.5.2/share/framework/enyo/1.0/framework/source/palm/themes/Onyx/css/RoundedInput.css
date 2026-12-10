@@ -4,6 +4,8 @@
 	-webkit-border-image: url(../images/roundedbox.png) 6 20;
 	margin: 2px 0;
 	font-size: .8rem;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-input.enyo-rounded-input > .enyo-input-spacing {
@@ -14,5 +16,7 @@
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-input.enyo-rounded-input, .enyo-input.enyo-rounded-input.enyo-input-focus {
 		-webkit-border-image: url(../images-1.5/roundedbox.png) 9 30;
+		border-style: solid;
+		border-color: transparent;
 	}
 }

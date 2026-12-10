@@ -420,19 +420,27 @@ html, body, input, button {
 	margin: 3px;
 	color: #292929;
 	background-color: rgba(255,255,255,0.8);
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-button.enyo-button-down, .enyo-button.enyo-button-depressed {
 	-webkit-border-image: url(palm/themes/Onyx/images/button-down.png) 4 4 4 4 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-button {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/button-up.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-button.enyo-button-down, .enyo-button.enyo-button-depressed {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/button-down.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -575,38 +583,54 @@ html, body, input, button {
 @media (-webkit-max-device-pixel-ratio:1.49) { /* 1x */
 	.enyo-radiobutton.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 0 16 556 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-first.enyo-button-depressed,
 	.enyo-radiobutton.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 37 16 519 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 74 16 482 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-middle.enyo-button-depressed,
 	.enyo-radiobutton.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 111 16 445 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 148 16 408 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-last.enyo-button-depressed,
 	.enyo-radiobutton.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 185 16 371 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 222 16 334 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-single.enyo-button-depressed,
 	.enyo-radiobutton.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 259 16 297 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 
@@ -614,38 +638,54 @@ html, body, input, button {
 
 	.enyo-radiobutton-dark.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 296 16 260 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-first.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 333 16 223 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 370 16 186 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-middle.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 407 16 149 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 444 16 112 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-last.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 481 16 75 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 518 16 38 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-single.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 555 16 1 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 
@@ -653,6 +693,8 @@ html, body, input, button {
 
 	.enyo-tabbutton.enyo-first, .enyo-tabbutton.enyo-middle, .enyo-tabbutton.enyo-last, .enyo-tabbutton.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 74 16 482 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-tabbutton.enyo-first.enyo-button-depressed,
@@ -664,6 +706,8 @@ html, body, input, button {
 	.enyo-tabbutton.enyo-single.enyo-button-depressed,
 	.enyo-tabbutton.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 111 16 445 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 }
@@ -679,38 +723,54 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-radiobutton.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 0 16 834 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-first.enyo-button-depressed,
 	.enyo-radiobutton.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 55 16 779 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 110 16 724 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-middle.enyo-button-depressed,
 	.enyo-radiobutton.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 165 16 669 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 220 16 614 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-last.enyo-button-depressed,
 	.enyo-radiobutton.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 275 16 559 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 330 16 504 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton.enyo-single.enyo-button-depressed,
 	.enyo-radiobutton.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 385 16 449 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 
@@ -718,38 +778,54 @@ html, body, input, button {
 
 	.enyo-radiobutton-dark.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 440 16 394 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-first.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 495 16 339 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 550 16 284 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-middle.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 605 16 229 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 660 16 174 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-last.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 715 16 119 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 770 16 64 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-radiobutton-dark.enyo-single.enyo-button-depressed,
 	.enyo-radiobutton-dark.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 825 16 9 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 
@@ -757,6 +833,8 @@ html, body, input, button {
 
 	.enyo-tabbutton.enyo-first, .enyo-tabbutton.enyo-middle, .enyo-tabbutton.enyo-last, .enyo-tabbutton.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 110 16 724 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-tabbutton.enyo-first.enyo-button-depressed,
@@ -768,6 +846,8 @@ html, body, input, button {
 	.enyo-tabbutton.enyo-single.enyo-button-depressed,
 	.enyo-tabbutton.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 165 16 669 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -806,76 +886,108 @@ html, body, input, button {
 
 	.enyo-grouped-toolbutton.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 0 16 556 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-first.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 37 16 519 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 74 16 482 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-middle.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 111 16 445 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 148 16 408 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-last.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 185 16 371 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 222 16 334 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-single.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 259 16 297 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	/* dark */
 
 	.enyo-grouped-toolbutton-dark.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 296 16 260 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-first.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 333 16 223 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 370 16 186 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-middle.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 407 16 149 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 444 16 112 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-last.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 481 16 75 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 518 16 38 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-single.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images/radiobutton.png) 555 16 1 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -883,76 +995,108 @@ html, body, input, button {
 
 	.enyo-grouped-toolbutton.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 0 16 834 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-first.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 55 16 779 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 110 16 724 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-middle.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 165 16 669 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 220 16 614 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-last.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 275 16 559 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 330 16 504 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton.enyo-single.enyo-button-depressed,
 	.enyo-grouped-toolbutton.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 385 16 449 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	/* dark */
 
 	.enyo-grouped-toolbutton-dark.enyo-first {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 440 16 394 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-first.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-first.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 495 16 339 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-middle {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 550 16 284 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-middle.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-middle.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 605 16 229 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-last {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 660 16 174 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-last.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-last.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 715 16 119 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-single {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 770 16 64 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-grouped-toolbutton-dark.enyo-single.enyo-button-depressed,
 	.enyo-grouped-toolbutton-dark.enyo-single.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/radiobutton.png) 825 16 9 16;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1019,11 +1163,15 @@ html, body, input, button {
 	padding: 4px 8px;
 	border-style: none;
 	-webkit-border-image: url(palm/themes/Onyx/images/button-toolbar.png) 4 4 4 4 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 
 .enyo-tool-button-client.enyo-tool-button-captioned.enyo-button-down, .enyo-tool-button-client.enyo-button-depressed {
 	-webkit-border-image: url(palm/themes/Onyx/images/button-down.png) 4 4 4 4 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-tool-button-client.enyo-button-depressed {
@@ -1039,10 +1187,14 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-tool-button-client.enyo-tool-button-captioned.enyo-button-down, .enyo-tool-button-client.enyo-button-depressed {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/button-down.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-tool-button-client.enyo-tool-button-captioned {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/button-toolbar.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1085,11 +1237,15 @@ html, body, input, button {
 	-webkit-box-sizing: border-box;
 	border-width: 24px;
 	-webkit-border-image: url(palm/themes/Onyx/images/popup.png) 24 24 24 24 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-popup {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/popup.png) 36 36 36 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1115,7 +1271,9 @@ html, body, input, button {
 	-webkit-transform: scale(0);
 	-webkit-transform-origin: 50% 0;
 	opacity: 0;
-	*/
+	*/;
+	border-style: solid;
+	border-color: transparent;
 }
 
 /*
@@ -1165,6 +1323,8 @@ html, body, input, button {
 	}
 	.enyo-popup.enyo-popup-menu {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/menu-background.png) 30 30 30 30 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1305,7 +1465,9 @@ html, body, input, button {
 	-webkit-transition-property: opacity, -webkit-tranform;
 	-webkit-transition-duration: 0.5s, 0.5s;
 	-webkit-transform: translateY(-100%);
-	*/
+	*/;
+	border-style: solid;
+	border-color: transparent;
 }
 
 /*
@@ -1324,6 +1486,8 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-popup.enyo-appmenu {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/appmenu.png) 18 36 30 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1335,6 +1499,8 @@ html, body, input, button {
 	border-bottom: 2px;
 	padding: 10px 7px 10px 5px;
 	font-size: 18px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-appmenu-item.enyo-held {
@@ -1350,6 +1516,8 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-appmenu-item.enyo-item { 
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/appmenu-divider.png) 0 0 3 0 stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-appmenu-item.enyo-held {
@@ -1478,6 +1646,8 @@ html, body, input, button {
 	-webkit-border-image: url(palm/themes/Onyx/images/progress-bar.png) 0 4 0 4 repeat repeat;
 	-webkit-box-sizing: border-box;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-bar-inner {
@@ -1487,15 +1657,21 @@ html, body, input, button {
 	position: absolute;
 	z-index:10; /* for progressSlider altBarPosition */
 	-webkit-border-image: url(palm/themes/Onyx/images/progress-bar-inner.png) 0 4 0 4 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 } 
 
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-progress-bar {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/progress-bar.png) 0 6 0 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-progress-bar-inner {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/progress-bar-inner.png) 0 6 0 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1510,6 +1686,8 @@ html, body, input, button {
 	-webkit-border-image: url(palm/themes/Onyx/images/progress-item.png) 12 0 12 0 repeat repeat;
 	-webkit-box-sizing: border-box;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-bar-item-inner {
@@ -1519,6 +1697,8 @@ html, body, input, button {
 	border-width: 0 8px 0 0;
 	position:absolute;
 	-webkit-border-image: url(palm/themes/Onyx/images/progress-item-inner.png) 0 8 0 0 repeat stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-bar-item-client {
@@ -1529,9 +1709,13 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-progress-bar-item {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/progress-item.png) 18 0 18 0 stretch repeat;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-progress-bar-item-inner {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/progress-item-inner.png) 0 12 0 0 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}	
 }
 
@@ -1549,6 +1733,8 @@ html, body, input, button {
 	position:relative;
 	font-size: 18px;
 	line-height: 34px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-button-inner {
@@ -1559,6 +1745,8 @@ html, body, input, button {
 	border-radius: 5px;
 	position: absolute;
 	-webkit-border-image: url(palm/themes/Onyx/images/button.png) 4 4 4 4 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-button-client {
@@ -1578,10 +1766,14 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-progress-button {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/button-down.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-progress-button-inner {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/button.png) 6 6 6 6 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-progress-button-cancel {
@@ -1631,6 +1823,8 @@ html, body, input, button {
 	-webkit-border-image: url(palm/themes/Onyx/images/slider-track.png) 0 4 0 4 repeat repeat;
 	-webkit-box-sizing: border-box;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-slider-alt-bar, .enyo-progress-slider > .enyo-progress-bar-inner {
@@ -1639,26 +1833,36 @@ html, body, input, button {
 	margin: 0 -4px;
 	position: absolute;
 	-webkit-border-image: url(palm/themes/Onyx/images/slider-progress.png) 0 4 0 4 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-progress-slider-alt-bar {
 	z-index:5; /* under primary progress */
 	-webkit-border-image: url(palm/themes/Onyx/images/slider-progress-secondary.png) 0 4 0 4 repeat repeat;
 	-webkit-transition: width 0.3s ease;
+	border-style: solid;
+	border-color: transparent;
 }
 
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-progress-slider {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/slider-track.png) 0 6 0 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-progress-slider > .enyo-progress-bar-inner {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/slider-progress.png) 0 6 0 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-progress-slider-alt-bar {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/slider-progress-secondary.png) 0 6 0 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1694,6 +1898,8 @@ html, body, input, button {
 	-webkit-border-image: url(palm/themes/Onyx/images/slider-track.png) 0 4 0 4 repeat repeat;
 	margin: 20px 0px;
 	position:relative;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-slider-inner {
@@ -1708,6 +1914,8 @@ html, body, input, button {
 	
 	.enyo-slider-progress {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/slider-track.png) 0 6 0 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1726,7 +1934,9 @@ html, body, input, button {
 	*/
 	/*
 	-webkit-box-shadow: 0 0 4px #888;
-	*/
+	*/;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-header.enyo-header-dark {
@@ -1734,15 +1944,21 @@ html, body, input, button {
 	border-width: 2px 0;
 	background-color: #343434;
 	color: #fff;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-header {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/header.png) 3 0;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-header.enyo-header-dark {
 		-webkit-border-image: url(palm/themes/Onyx/images/toolbar.png) 3 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1765,11 +1981,15 @@ html, body, input, button {
 	-webkit-border-image: url(palm/themes/Onyx/images/toolbar.png) 2 4 repeat stretch;
 	border-width: 2px 4px;
 	background-color: #343434;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-toolbar-light {
 	-webkit-border-image: url(palm/themes/Onyx/images/toolbar-light.png) 2 4 repeat stretch;
 	background-color: #a9a9a9;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-toolbar-snap-out {
@@ -1784,10 +2004,14 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-toolbar {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toolbar.png) 3 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-toolbar-light {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toolbar-light.png) 3 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1802,6 +2026,8 @@ html, body, input, button {
 	-webkit-box-sizing: border-box;
 	border-width: 20px 0px;
 	background-color: #fff;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-confirmprompt-button {
@@ -1811,6 +2037,8 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-confirmprompt-scrim {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/confirmprompt-background.png) 30 0 stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1845,38 +2073,54 @@ html, body, input, button {
 .enyo-toggle-button-bar.on {
 	border-width: 0px 30px 0px 8px;
 	-webkit-border-image: url(palm/themes/Onyx/images/toggle-button.png) 1 30 97 8 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-toggle-button-bar.off {
 	border-width: 0px 8px 0px 30px;
 	-webkit-border-image: url(palm/themes/Onyx/images/toggle-button.png) 33 8 65 30 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-toggle-button-bar.disabled.on {
 	border-width: 0px 30px 0px 8px;
 	-webkit-border-image: url(palm/themes/Onyx/images/toggle-button.png) 65 30 33 8 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-toggle-button-bar.disabled.off {
 	border-width: 0px 8px 0px 30px;
 	-webkit-border-image: url(palm/themes/Onyx/images/toggle-button.png) 97 8 1 30 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-toggle-button-bar.on {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toggle-button.png) 2 45 145 12 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-toggle-button-bar.off {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toggle-button.png) 50 12 97 45 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-toggle-button-bar.disabled.on {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toggle-button.png) 98 45 49 12 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-toggle-button-bar.disabled.off {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toggle-button.png) 146 12 1 45 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -1908,7 +2152,9 @@ html, body, input, button {
 
 .enyo-popupselect {
 	/*border-width: 19px;
-	-webkit-border-image: url(palm/themes/Onyx/images/popupselect-background.png) 23 23 23 23 stretch stretch;*/
+	-webkit-border-image: url(palm/themes/Onyx/images/popupselect-background.png) 23 23 23 23 stretch stretch;*/;
+	border-style: solid;
+	border-color: transparent;
 }
 
 /* palm/themes/Onyx/css/ListSelector.css */
@@ -1954,6 +2200,8 @@ html, body, input, button {
 	border-width: 10px;
 	font-size: 16px;
 	line-height: 32px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-picker-button-caption {
@@ -1964,27 +2212,39 @@ html, body, input, button {
 
 .enyo-picker-button.enyo-button {
 	-webkit-border-image: url(palm/themes/Onyx/images/picker-pill.png) 10;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-picker-button.enyo-button-down {
 	-webkit-border-image: url(palm/themes/Onyx/images/picker-pill-downstate.png) 10;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-picker-button.enyo-button-focus {
 	-webkit-border-image: url(palm/themes/Onyx/images/picker-pill-focus.png) 10;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-picker-button {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/picker-pill.png) 15;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-picker-button.enyo-button-down {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/picker-pill-downstate.png) 15;
+		border-style: solid;
+		border-color: transparent;
 	}
 
 	.enyo-picker-button.enyo-button-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/picker-pill-focus.png) 15;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2025,6 +2285,8 @@ html, body, input, button {
 	border-width: 14px 14px 14px 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/group-unlabeled.png) 14 14 repeat repeat;
 	margin: 8px 3px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-group-inner {
@@ -2039,14 +2301,20 @@ html, body, input, button {
 	border-width: 36px 14px 14px 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/group-labeled.png) 36 14 14 14 repeat repeat;
 	margin: 8px 3px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-group {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/group-unlabeled.png) 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-group.labeled {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/group-labeled.png) 54 21 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2073,6 +2341,8 @@ html, body, input, button {
 	-webkit-border-image: url(palm/themes/Onyx/images/roundedbox.png) 6 20;
 	margin: 2px 0;
 	font-size: .8rem;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-input.enyo-rounded-input > .enyo-input-spacing {
@@ -2083,6 +2353,8 @@ html, body, input, button {
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-input.enyo-rounded-input, .enyo-input.enyo-rounded-input.enyo-input-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/roundedbox.png) 9 30;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2099,11 +2371,15 @@ html, body, input, button {
 
 .enyo-input.enyo-input-focus {
 	-webkit-border-image: url(palm/themes/Onyx/images/input-focus.png) 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-input.enyo-input-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/input-focus.png) 21 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2154,12 +2430,16 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	padding-bottom: 12px;
 	border-width: 14px 14px 2px 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/input-first-focus.png) 14 14 2 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-last.enyo-input.enyo-input-focus, .enyo-last > .enyo-input.enyo-input-focus {
 	padding-top: 12px;
 	border-width: 2px 14px 14px 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/input-last-focus.png) 2 14 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 /* NOTE: .enyo-middle is a boxy input type automatically applied when the input is the middle item in a group
@@ -2169,18 +2449,26 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	background-color: transparent;
 	border-width: 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/input-middle-focus.png) 14 14;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-first.enyo-input.enyo-input-focus, .enyo-first > .enyo-input.enyo-input-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/input-first-focus.png) 21 21 3 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-last.enyo-input.enyo-input-focus, .enyo-last > .enyo-input.enyo-input-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/input-last-focus.png) 3 21 21 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-box-input.enyo-input.enyo-input-focus, .enyo-middle.enyo-input.enyo-input-focus, .enyo-middle > .enyo-input.enyo-input-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/input-middle-focus.png) 21 21;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2229,18 +2517,26 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	-webkit-box-sizing: border-box;
 	-webkit-border-image: url(palm/themes/Onyx/images/input-tool.png) 6 6 6 6;
 	margin: 0 3px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-input.enyo-tool-input.enyo-input-focus {
 	-webkit-border-image: url(palm/themes/Onyx/images/input-tool-focus.png) 6 6 6 6;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-input.enyo-tool-input {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/input-tool.png) 9 9 9 9;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-input.enyo-tool-input.enyo-input-focus {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/input-tool-focus.png) 9 9 9 9;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2313,6 +2609,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	bottom: 0;
 	border-width: 32px 24px 32px 24px;
 	-webkit-border-image: url(palm/themes/Onyx/images/toaster-dialog.png) 32 24 32 24 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-dialog-inner {
@@ -2323,6 +2621,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-toaster-dialog {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/toaster-dialog.png) 48 36 48 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2442,6 +2742,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	-webkit-transition-property: opacity;
 	-webkit-transition-duration: 0.5s;
 	opacity: 0;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-modaldialog.enyo-modaldialog-open {
@@ -2461,24 +2763,34 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-width: 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/dialog-group-unlabeled.png) 14 14 repeat repeat;
 	margin: 8px 0;
+	border-style: solid;
+	border-color: transparent;
 }
 .enyo-modaldialog-container .enyo-group.labeled {
 	border-width: 36px 14px 14px 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/dialog-group-labeled.png) 36 14 14 14 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-modaldialog {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/dialog.png) 63 36 36 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-modaldialog-container .enyo-group,
 	.enyo-modaldialog-container .group {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/dialog-group-unlabeled.png) 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-modaldialog-container .enyo-group.labeled {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/dialog-group-labeled.png) 54 21 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
@@ -2490,6 +2802,8 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	width: 450px;
 	border-width: 24px;
 	-webkit-border-image: url(palm/themes/Onyx/images/filepicker.png) 25 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-filepicker-container {
@@ -2506,25 +2820,35 @@ FIXME: we almost always want some padding on a enyo-item, except when it's surro
 	border-width: 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/dialog-group-unlabeled.png) 14 14 repeat repeat;
 	margin: 8px 0;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-filepicker-mainview .enyo-group.labeled {
 	border-width: 36px 14px 14px 14px;
 	-webkit-border-image: url(palm/themes/Onyx/images/dialog-group-labeled.png) 36 14 14 14 repeat repeat;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-filepicker {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/filepicker.png) 36 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-filepicker-mainview .enyo-group,
 	.enyo-filepicker-mainview .group {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/modaldialog-group-unlabeled.png) 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-filepicker-mainview .enyo-group.labeled {
 		-webkit-border-image: url(palm/themes/Onyx/images-1.5/modaldialog-group-labeled.png) 54 21 21 21 stretch stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 

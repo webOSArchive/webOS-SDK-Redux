@@ -3,10 +3,14 @@
 	line-height: 50px;
 	border-width: 0 25px;
 	-webkit-border-image: url(../images/palm-menu-input.png) 0 25 50 25 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-menu-input-focus {
 	-webkit-border-image: url(../images/palm-menu-input.png) 50 25 0 25 stretch stretch;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-menu-input-inner {

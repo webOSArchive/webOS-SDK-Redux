@@ -5,6 +5,8 @@
 	min-height: 50px;
 	color: #444;
 	background-color: inherit;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-header-inner {

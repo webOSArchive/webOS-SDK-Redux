@@ -11,7 +11,9 @@
 	*/
 	/*
 	-webkit-box-shadow: 0 0 4px #888;
-	*/
+	*/;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-header.enyo-header-dark {
@@ -19,15 +21,21 @@
 	border-width: 2px 0;
 	background-color: #343434;
 	color: #fff;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-header {
 		-webkit-border-image: url(../images-1.5/header.png) 3 0;
+		border-style: solid;
+		border-color: transparent;
 	}
 	
 	.enyo-header.enyo-header-dark {
 		-webkit-border-image: url(../images/toolbar.png) 3 6 repeat stretch;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 

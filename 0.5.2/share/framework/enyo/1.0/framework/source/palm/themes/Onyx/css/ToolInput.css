@@ -6,18 +6,26 @@
 	-webkit-box-sizing: border-box;
 	-webkit-border-image: url(../images/input-tool.png) 6 6 6 6;
 	margin: 0 3px;
+	border-style: solid;
+	border-color: transparent;
 }
 
 .enyo-input.enyo-tool-input.enyo-input-focus {
 	-webkit-border-image: url(../images/input-tool-focus.png) 6 6 6 6;
+	border-style: solid;
+	border-color: transparent;
 }
 
 @media (-webkit-min-device-pixel-ratio:1.5) {
 	.enyo-input.enyo-tool-input {
 		-webkit-border-image: url(../images-1.5/input-tool.png) 9 9 9 9;
+		border-style: solid;
+		border-color: transparent;
 	}
 	.enyo-input.enyo-tool-input.enyo-input-focus {
 		-webkit-border-image: url(../images-1.5/input-tool-focus.png) 9 9 9 9;
+		border-style: solid;
+		border-color: transparent;
 	}
 }
 
