@@ -17,7 +17,9 @@ it runs, so a desktop preview, Lunacy and a TouchPad all start from one tree.
 ./update-frameworks.sh [path/to/Lunacy] [path/to/touchpad-frameworks]
 ```
 
-Lunacy defaults to `../Lunacy`. The TouchPad's frameworks (`enyo-0.10`, `mojo`, `mojocommon`,
+It needs GNU patch, as Lunacy's `fetch-assets.sh` does (on a Mac, `brew install gpatch`; the
+script finds it as `gpatch`). A Mac's own `patch` passes the script's already-applied check on a
+file the patch isn't in, which silently left Mojo's 0003 out. Lunacy defaults to `../Lunacy`. The TouchPad's frameworks (`enyo-0.10`, `mojo`, `mojocommon`,
 copied off a device) default to Lunacy's `Workbench/vendor/touchpad`, which is not in Lunacy's
 repository; pass your own copy if it lives elsewhere. Each framework's `NOTICE` records the
 Lunacy revision its patches came from. Re-run it when Lunacy's patch series changes, and commit
