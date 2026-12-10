@@ -1,10 +1,19 @@
 # The SDK's Enyo and Mojo
 
 The frameworks under `Current/share/framework/` are what the SDK's samples and templates load
-when you open them in a desktop browser. Apps on a device never use them: a TouchPad, a Pre or
-[Lunacy](https://github.com/webOSArchive/Lunacy) gives an app the framework the OS carries.
-So they are only good for one thing, previewing, and a preview is only as good as it is like
-the device.
+when you open them in a desktop browser. An app on a device doesn't use them: a TouchPad, a Pre
+or [Lunacy](https://github.com/webOSArchive/Lunacy) gives an app the framework the OS carries.
+
+They also ship in apps. There is one modernized SDK for every project, and no project keeps a
+copy of its own (codepoet, 2026-12-10): an app that runs off webOS bundles the SDK's Enyo at
+build time ([Papyrus](https://github.com/webOSArchive/webos-papyrus-ereader), the webOS Archive
+ePub reader, is the first) rather than carrying its own `enyo/` folder. So a change here reaches
+shipped apps, not just a preview: treat it with a release's care, and check it in a current
+mobile engine as well as on the desktop.
+
+A fix any project makes to the frameworks comes back here, as a patch in `lunacy-pending/`
+(below), and from here into Lunacy's series, which Lunacy checks for at each `fetch-assets.sh`.
+Fixes flow both ways; nothing stays in one project.
 
 Since 0.4 both are built from the reference TouchPad's own frameworks (webOS CE 3.1.0,
 `/usr/palm/frameworks`), plus Lunacy's patches: the fixes that make webOS's frameworks behave

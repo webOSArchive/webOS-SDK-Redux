@@ -360,8 +360,11 @@ reference TouchPad's own trees plus Lunacy's patch series, and each records the 
 revision in its `NOTICE`; see [FRAMEWORKS.md](FRAMEWORKS.md). Change a patch in Lunacy and
 re-run the script, rather than editing files under `share/framework/`. A patch made here before
 Lunacy takes it goes in `lunacy-pending/enyo-1.0/`, under the name it will have in Lunacy's
-series; delete it once Lunacy has it (the script says so). They only serve
-desktop-browser previews: devices load the framework the OS carries.
+series; delete it once Lunacy has it (the script says so). That is the only route for a
+framework fix from any project: Lunacy's `fetch-assets.sh` lists what is pending here and takes
+it. Devices load the framework the OS carries, but these frameworks are not just for
+desktop-browser previews. Apps that run off webOS build from them (Papyrus does, and keeps no
+`enyo/` of its own), so a change here ships in apps: check it as you would a release.
 
 ### Enyo (primary for webOS 3.x)
 
