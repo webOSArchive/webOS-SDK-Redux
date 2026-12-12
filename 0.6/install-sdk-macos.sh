@@ -105,7 +105,8 @@ echo "  2) /usr/local/PalmSDK (Standard for user software)"
 echo "  3) /opt/homebrew/PalmSDK (Homebrew-adjacent location)"
 echo "  4) Custom location"
 echo ""
-read -p "Enter choice [1-4]: " sdk_choice
+read -p "Enter choice [1-4, Enter for 1]: " sdk_choice
+sdk_choice=${sdk_choice:-1}
 
 case $sdk_choice in
     1)
@@ -134,7 +135,8 @@ echo "  2) /opt/homebrew/bin (Homebrew standard)"
 echo "  3) Same as SDK location (${SDK_INSTALL_DIR}/bin symlinked to PATH manually)"
 echo "  4) Custom location"
 echo ""
-read -p "Enter choice [1-4]: " bin_choice
+read -p "Enter choice [1-4, Enter for 1]: " bin_choice
+bin_choice=${bin_choice:-1}
 
 case $bin_choice in
     1)

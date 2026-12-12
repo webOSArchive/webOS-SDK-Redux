@@ -106,7 +106,8 @@ echo "  1) /opt/PalmSDK (Recommended - Coexists with legacy SDK)"
 echo "  2) /usr/local/PalmSDK (Standard for user software)"
 echo "  3) Custom location"
 echo ""
-read -p "Enter choice [1-3]: " sdk_choice
+read -p "Enter choice [1-3, Enter for 1]: " sdk_choice
+sdk_choice=${sdk_choice:-1}
 
 case $sdk_choice in
     1)
@@ -131,7 +132,8 @@ echo "  1) /usr/local/bin (Recommended - Usually in PATH)"
 echo "  2) Same as SDK location (${SDK_INSTALL_DIR}/bin symlinked to PATH manually)"
 echo "  3) Custom location"
 echo ""
-read -p "Enter choice [1-3]: " bin_choice
+read -p "Enter choice [1-3, Enter for 1]: " bin_choice
+bin_choice=${bin_choice:-1}
 
 case $bin_choice in
     1)

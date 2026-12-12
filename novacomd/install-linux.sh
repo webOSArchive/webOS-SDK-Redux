@@ -138,7 +138,8 @@ echo "  3) /usr/bin (System binaries location)"
 echo "  4) Hybrid (Both /opt/nova/bin + symlink to /usr/local/bin)"
 echo "  5) Custom location"
 echo ""
-read -p "Enter choice [1-5]: " choice
+read -p "Enter choice [1-5, Enter for 1]: " choice
+choice=${choice:-1}
 
 case $choice in
     1)

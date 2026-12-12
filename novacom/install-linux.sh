@@ -93,7 +93,8 @@ if [ -z "$NOVACOMD_PATH" ]; then
     echo "  3) /usr/bin"
     echo "  4) Custom location"
     echo ""
-    read -p "Enter choice [1-4]: " choice
+    read -p "Enter choice [1-4, Enter for 1]: " choice
+    choice=${choice:-1}
 
     case $choice in
         1)
