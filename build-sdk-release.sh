@@ -300,9 +300,8 @@ if [ $MAC = 0 ]; then MACS="arm64 x86_64"
 elif [ "$ARCH" = arm64 ]; then MACS=x86_64
 else MACS=arm64; fi
 NOTES_FROM=${LAST_TAG:-$(git rev-list --max-parents=0 HEAD | tail -1)}
-DE_OK="no"
-[ -n "$LUNACY_REV" ] && git -C "$LUNACY" merge-base --is-ancestor "$LUNACY_REV" origin/luna-de 2>/dev/null && DE_OK=yes
-DE_VER=$(git -C "$LUNACY" show origin/luna-de:DesktopLuna/package.json 2>/dev/null | sed -n 's/.*"version": *"\(.*\)".*/\1/p')
+DE_VER=$(git -C "$LUNACY" show origin/main:DesktopLuna/package.json 2>/dev/null | sed -n 's/.*"version": *"\(.*\)".*/\1/p')
+DE_TAG=$(git -C "$LUNACY" tag -l 'luna-de-*' --sort=-v:refname | head -1)
 
 # The drivers, in one line at the top: whether they need building, and which builds that means.
 DRIVER_COMMITS=$(git rev-list --count "${LAST_TAG:-HEAD}"..HEAD -- novacomd/src novacomd/include novacomd/makefile novacom/src novacom/makefile 2>/dev/null || echo 0)
@@ -338,7 +337,6 @@ fi
 if [ $BUILD_WIN = 1 ]; then WIN_DONE="[x] \`windows/novacomd.exe\` rebuilt (\`$WIN_STAMP\`)"
 elif [ $WIN_STALE = 1 ]; then WIN_DONE="[ ] **\`windows/novacomd.exe\` is stale** (\`$WIN_STAMP\`): rebuild it with \`windows/cross-build-novacomd.sh\` (podman or docker), update its table in WINDOWS.md and commit, before building the Windows wizard"
 else WIN_DONE="[x] \`windows/novacomd.exe\` current (\`$WIN_STAMP\`)"; fi
-DE_STATE=$([ "$DE_OK" = yes ] && echo "already contains it" || echo "**does not contain it yet**")
 DE_PENDING=""; [ -z "$PENDING" ] || DE_PENDING=", and Lunacy has taken lunacy-pending's $PENDING"
 WARN_BLOCK=""; [ -z "$WARNINGS" ] || WARN_BLOCK=$(printf '\n**Warnings from the build:**%s\n' "$WARNINGS")
 
@@ -384,11 +382,12 @@ On the Windows machine (git stays on the Mac when the VM shares its tree):
 ## Luna DE
 
 Luna DE ships with the SDK and must carry the same frameworks. The SDK's Enyo and Mojo came from
-Lunacy \`$LUNACY_REV\`; Lunacy's \`luna-de\` branch $DE_STATE (Luna DE is at $DE_VER there).
+Lunacy \`$LUNACY_REV\`, so Luna DE is built from Lunacy's main at or after it. Luna DE is at
+$DE_VER on main; the last Luna DE tag is ${DE_TAG:-none}.
 
 In Lunacy:
 
-    git checkout luna-de && git merge main          # take Lunacy $LUNACY_REV and later
+    git checkout main && git pull                    # Lunacy $LUNACY_REV or later
     # bump "version" in DesktopLuna/package.json (now $DE_VER)
     AndroidLuna/fetch-assets.sh --desktop            # refresh local-assets from the patches
     cd DesktopLuna && npm install
@@ -397,8 +396,9 @@ In Lunacy:
     # on Linux (x86_64, and an arm64 machine if wanted):
     npm run dist -- --release                        # AppImage + tar.gz
 
-- [ ] \`luna-de\` contains Lunacy \`$LUNACY_REV\`$DE_PENDING
-- [ ] Version bumped and tagged in Lunacy (\`luna-de-<version>\`)
+- [ ] Built from Lunacy main at or after \`$LUNACY_REV\`$DE_PENDING
+- [ ] Version bumped, and the build's commit tagged in Lunacy (\`luna-de-<version>\`)
+- [ ] \`luna-de-<version>-linux.SHA256SUMS\` for the Linux packages
 - [ ] Packages built for every target: mac arm64, mac x64, Windows x64, Linux x86_64
 - [ ] Lunacy's GPL sources tarball (\`AndroidLuna/tools/gather-gpl-sources.py\`)
 - [ ] Each package opens: launcher, a card, Just Type; \`novacom -l\` lists it as \`local luna-de\`
@@ -420,7 +420,7 @@ In Lunacy:
     git tag $NEW-Release && git push origin $NEW-Release
     gh release create $NEW-Release --draft --title "PalmSDK $NEW" --notes-file <notes>
     gh release upload $NEW-Release installers/novacom-installer-arm64.pkg installers/novacom-installer-x86_64.pkg \\
-        installers/webOS-SDK-Redux-$NEW-Setup.exe luna-de-<version>-* Lunacy-<version>-gpl-sources.tar
+        installers/webOS-SDK-Redux-$NEW-Setup.exe installers/luna-de-<version>-* Lunacy-<version>-gpl-sources.tar
 
 - [ ] Draft checked, then published
 EOF

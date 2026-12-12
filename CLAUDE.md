@@ -314,8 +314,10 @@ fixed in `b4455e4`.
 
 Releases are tagged `<version>-Release` (`0.4-Release`, `0.4.1-Release`, `0.5-Release`, `0.5.2-Release`, `0.6-Release`). Attach
 the wizard with `gh release upload <tag> <exe>`. From 0.5, Luna DE (Lunacy's desktop shell, a
-feature of this SDK) is part of the release too: its packages from Lunacy's branch `luna-de`
-(`cd DesktopLuna && npm run dist`: the Linux tar and AppImage, both Macs' dmg, the Windows zip)
+feature of this SDK) is part of the release too: its packages, built from Lunacy's `main` at or
+after the revision the SDK's frameworks came from and tagged `luna-de-<version>` there (`cd
+DesktopLuna && npm run dist`: the Linux tar and AppImage, both Macs' dmg, the Windows installer
+and portable exe), plus a Linux SHA256SUMS
 and the matching Lunacy GPL source tar go up as assets of the same release, as they did on the
 `DE-0.0.1` prerelease. Don't create, publish or
 retag a release without the maintainer's go-ahead; the macOS `.pkg` assets come
