@@ -84,7 +84,7 @@ Homebrew on macOS).
 ```
 
 On a Mac where the signed driver `.pkg` of this checkout's `PKG_VERSION` is installed (its
-novacomd is stamped `novacomd-<PKG_VERSION>`), `install.sh` offers to keep it (Enter keeps it)
+novacomd is stamped `novacomd-<PKG_VERSION>`), `install.sh` keeps it without asking
 and skips building and installing novacomd and novacom, so a source build doesn't replace the
 notarized one. `install.sh` is the path people use: put install behaviour there, not only in
 the sub-folder installers.

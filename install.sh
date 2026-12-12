@@ -163,7 +163,7 @@ fi
 # On a Mac, the signed driver package (build-driver-installer-mac.sh) may already be installed.
 # If its novacomd is the one this checkout ships (stamped novacomd-<PKG_VERSION>), building from
 # source would only replace a signed, notarized build with an unsigned one of the same code:
-# offer to keep it, the default. A source build's novacomd carries a local stamp instead.
+# keep it, without asking. A source build's novacomd carries a local stamp instead.
 BUILD_DRIVERS=true
 DRIVER_PKG=""
 if [ "$PLATFORM" = "macos" ]; then
@@ -171,12 +171,9 @@ if [ "$PLATFORM" = "macos" ]; then
     if [ -n "$PKG_CURRENT" ] && [ -x /usr/local/bin/novacomd ] && [ -x /usr/local/bin/novacom ] &&
         strings /usr/local/bin/novacomd 2>/dev/null | grep -qE "novacomd-${PKG_CURRENT//./\\.}([^0-9.]|$)"; then
         echo ""
-        log_success "novacomd and novacom from the signed driver package $PKG_CURRENT are installed: this release's drivers"
-        read -p "Keep them, and skip building novacomd and novacom? [Y/n]: " keep_drivers || true
-        if [[ ! $keep_drivers =~ ^[Nn]$ ]]; then
-            BUILD_DRIVERS=false
-            DRIVER_PKG=$PKG_CURRENT
-        fi
+        log_success "novacomd and novacom from the signed driver package $PKG_CURRENT are installed: this release's drivers, kept"
+        BUILD_DRIVERS=false
+        DRIVER_PKG=$PKG_CURRENT
     fi
 fi
 
