@@ -64,6 +64,11 @@ It packs the SDK `Current` points at, the PDK, the driver MSI and
 `installers\` at the repo root (gitignored), about 76 MB, and prints its SHA-256. The output is
 not committed; publish it as a release asset.
 
+Both installers leave out the `node_modules` folders of Enyo 2's build tools
+(`share\framework\enyo\2.5\enyo\tools`): their deepest paths pass Windows' 260-character
+limit. `enyo\tools\deploy.js` (and the minifier) install them with npm the first time they run,
+which needs Node.js and, for the copy under Program Files, an Administrator prompt.
+
 ## The batch installer
 
 ```

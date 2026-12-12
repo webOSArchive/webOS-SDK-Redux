@@ -194,7 +194,9 @@ rem /R:2 /W:2 because robocopy's default is a million retries, 30s apart: a file
 rem can't read, such as a Mac-side symlink seen through a VM's shared folder, would
 rem hang the install with nothing on screen. With /NFL /NDL /NJH /NJS it prints
 rem only errors, so nothing is sent to nul: a failure names the file and the cause.
-robocopy "!SDK_SRC!" "%SDK_INSTALL_DIR%\!SDK_VER!" /E /R:2 /W:2 /NFL /NDL /NJH /NJS /NP
+rem /XD node_modules: Enyo 2's build tools' npm packages reach past Windows' 260-character
+rem path limit; enyo\tools\deploy.js installs them itself the first time it runs.
+robocopy "!SDK_SRC!" "%SDK_INSTALL_DIR%\!SDK_VER!" /E /XD node_modules /R:2 /W:2 /NFL /NDL /NJH /NJS /NP
 rem robocopy uses bitmapped exit codes; anything under 8 means success.
 if errorlevel 8 (
     echo [ERROR] Failed to copy the SDK

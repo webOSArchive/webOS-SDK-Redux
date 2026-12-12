@@ -64,9 +64,11 @@ Name: "novacomd\redux"; Description: "webOS SDK Redux novacomd: USB, TCP and Lun
 Name: "novacomd\hp";    Description: "HP's 2011 novacomd: USB and TCP only, no Lunacy"; Flags: exclusive
 
 [Files]
-; The SDK, less the parts that are their own component and the macOS/Linux installers
+; The SDK, less the parts that are their own component and the macOS/Linux installers, and less
+; Enyo 2's tools' node_modules: their deepest paths pass Windows' 260-character limit, and
+; enyo\tools\deploy.js installs them itself the first time it runs
 Source: "{#SdkSrc}\*"; DestDir: "{app}\{#AppVersion}"; Components: sdk; Flags: recursesubdirs createallsubdirs ignoreversion; \
-  Excludes: "\share\documentation,\share\samplecode,\share\applications,\install-sdk-*.sh,\uninstall-sdk-*.sh"
+  Excludes: "\share\documentation,\share\samplecode,\share\applications,\install-sdk-*.sh,\uninstall-sdk-*.sh,node_modules"
 Source: "{#SdkSrc}\share\documentation\*"; DestDir: "{app}\{#AppVersion}\share\documentation"; Components: samples; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{#SdkSrc}\share\samplecode\*";    DestDir: "{app}\{#AppVersion}\share\samplecode";    Components: samples; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{#SdkSrc}\share\applications\*";  DestDir: "{app}\{#AppVersion}\share\applications";  Components: samples; Flags: recursesubdirs createallsubdirs ignoreversion
