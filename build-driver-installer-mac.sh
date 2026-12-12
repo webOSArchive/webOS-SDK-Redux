@@ -530,9 +530,32 @@ done
 mkdir -p "$OUT_DIR"
 rm -f "$OUTPUT_PKG"
 
-# Extended attributes (com.apple.provenance on a checked-out file) would go into the payload as
-# AppleDouble ._ files, installed beside the real ones in /usr/local/bin.
-xattr -cr "$PAYLOAD_DIR" "$SCRIPTS_DIR"
+# pkgbuild packs every extended attribute as an AppleDouble ._ file, which the installer puts
+# beside the real one in /usr/local/bin. Clearing them first is not enough: where macOS gives
+# every new file com.apple.provenance and won't remove it (seen on an M4), there is one beside
+# every file and folder. So clear what can be cleared, and take the rest out of the package
+# after pkgbuild (strip_appledouble, below).
+xattr -cr "$PAYLOAD_DIR" "$SCRIPTS_DIR" 2>/dev/null || true
+
+# Rebuild a flat package without ._ entries: filter them out of the payload archive (owners and
+# modes kept) and its bill of materials, fix the file count, and flatten it again. pkgutil
+# --flatten, unlike pkgbuild, packs no extended attributes.
+strip_appledouble() {
+    local pkg=$1 x="$PKG_DIR/flat" n
+    rm -rf "$x"; mkdir -p "$x"
+    pkgutil --expand "$pkg" "$x/p"
+    gzip -t "$x/p/Payload" || { log_error "$pkg: the payload isn't gzip; can't strip ._ files"; exit 1; }
+    gzip -dc "$x/p/Payload" | tar -c --format odc --no-mac-metadata --exclude '._*' -f - @- | gzip -9n > "$x/Payload"
+    lsbom "$x/p/Bom" | awk -F'\t' '$1 !~ /\/\._[^\/]*$/' > "$x/bom.txt"
+    mkbom -i "$x/bom.txt" "$x/Bom"
+    mv "$x/Payload" "$x/p/Payload"; mv "$x/Bom" "$x/p/Bom"
+    find "$x/p" -name '._*' -exec rm -f {} +
+    n=$(wc -l < "$x/bom.txt" | tr -d ' ')
+    sed -i '' "s/numberOfFiles=\"[0-9]*\"/numberOfFiles=\"$n\"/" "$x/p/PackageInfo"
+    rm -f "$pkg"
+    pkgutil --flatten "$x/p" "$pkg"
+    rm -rf "$x"
+}
 
 pkgbuild \
     --root "$PAYLOAD_DIR" \
@@ -544,6 +567,12 @@ pkgbuild \
 
 if [ ! -f "$OUTPUT_PKG" ]; then
     log_error "Package build failed!"
+    exit 1
+fi
+
+strip_appledouble "$OUTPUT_PKG"
+if pkgutil --payload-files "$OUTPUT_PKG" | grep -q '/\._'; then
+    log_error "The package still has AppleDouble ._ files"
     exit 1
 fi
 
