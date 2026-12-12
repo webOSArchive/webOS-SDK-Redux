@@ -49,7 +49,8 @@ novacom-tcp/                  # Wi-Fi novacom helper scripts + device firewall j
 pdk/                          # Native plug-in kit -> /opt/PalmPDK (see below)
 windows/                      # HP's novacom MSIs (x86 / x64) + prebuilt x64 novacomd.exe
 installer-windows/            # Inno Setup script + build.ps1 for the Windows setup wizard
-installers/                   # Build output (gitignored): .pkgs, the Windows wizard, release checklists
+installers/                   # Build output (gitignored): .pkgs, the Windows wizard, the release checklist
+docs/history/                 # Dated reports on finished work (gcc 15 fix, Windows port's Linux tests)
 
 install.sh                    # Installs all four parts (macOS / Linux)
 uninstall.sh                  # Removes all four parts (macOS / Linux)
