@@ -160,131 +160,159 @@ else
     log_success "No existing SDK installations detected"
 fi
 
-# Check for required tools
-echo ""
-log_info "Checking for required build tools..."
+# On a Mac, the signed driver package (build-driver-installer-mac.sh) may already be installed.
+# If its novacomd is the one this checkout ships (stamped novacomd-<PKG_VERSION>), building from
+# source would only replace a signed, notarized build with an unsigned one of the same code:
+# offer to keep it, the default. A source build's novacomd carries a local stamp instead.
+BUILD_DRIVERS=true
+DRIVER_PKG=""
 if [ "$PLATFORM" = "macos" ]; then
-    if ! command -v make >/dev/null 2>&1; then
-        log_error "make not found - required for building"
-        log_info "Install Xcode Command Line Tools: xcode-select --install"
-        exit 1
-    fi
-    log_success "make is available"
-
-    # Check for libusb-compat (non-fatal warning)
-    # Use $BREW_CMD to run as the original user when running via sudo
-    if ! $BREW_CMD list --versions libusb-compat >/dev/null 2>&1; then
-        log_error "libusb-compat not found - required for building"
-        log_info "Install libusb-compat via Homebrew (install Homebrew if needed first!)"
-        exit 1
-    else
-        log_success "libusb-compat is installed ($($BREW_CMD list --versions libusb-compat))"
-    fi
-else
-    if ! command -v make >/dev/null 2>&1; then
-        log_error "make not found - required for building"
-        exit 1
-    fi
-    log_success "Build tools available"
-
-    # Check for the libusb headers novacomd builds against. On Linux it uses the
-    # libusb-0.1 API (<usb.h>, -lusb), which modern distros ship as
-    # "libusb-compat" next to libusb-1.0. libusb-1.0 on its own is not enough:
-    # Arch, for one, installs it by default, and the build would fail later with
-    # a bare compiler error instead of this message.
-    HAVE_USB_HEADERS=false
-    if [ -f /usr/include/usb.h ] || [ -f /usr/local/include/usb.h ]; then
-        HAVE_USB_HEADERS=true
-    elif command -v pkg-config >/dev/null 2>&1 && pkg-config --exists libusb 2>/dev/null; then
-        HAVE_USB_HEADERS=true
-    fi
-
-    if [ "$HAVE_USB_HEADERS" != true ]; then
-        log_error "libusb-0.1 (libusb-compat) development headers not found - required for building novacomd"
-        log_info "novacomd needs <usb.h>; libusb-1.0 alone is not enough."
-        if command -v xbps-install >/dev/null 2>&1; then
-            log_info "Void: sudo xbps-install -S libusb-devel libusb-compat-devel"
-        elif command -v apt-get >/dev/null 2>&1; then
-            log_info "Ubuntu/Debian: sudo apt-get install libusb-dev"
-        elif command -v dnf >/dev/null 2>&1; then
-            log_info "Fedora/RHEL: sudo dnf install libusb-compat-0.1-devel"
-        elif command -v pacman >/dev/null 2>&1; then
-            log_info "Arch: sudo pacman -S --needed base-devel libusb-compat"
-        else
-            log_info "Install your distro's libusb-compat (libusb-0.1) development package and retry"
+    PKG_CURRENT=$(sed -n 's/^PKG_VERSION="\(.*\)"/\1/p' "$SCRIPT_DIR/build-driver-installer-mac.sh")
+    if [ -n "$PKG_CURRENT" ] && [ -x /usr/local/bin/novacomd ] && [ -x /usr/local/bin/novacom ] &&
+        strings /usr/local/bin/novacomd 2>/dev/null | grep -qE "novacomd-${PKG_CURRENT//./\\.}([^0-9.]|$)"; then
+        echo ""
+        log_success "novacomd and novacom from the signed driver package $PKG_CURRENT are installed: this release's drivers"
+        read -p "Keep them, and skip building novacomd and novacom? [Y/n]: " keep_drivers || true
+        if [[ ! $keep_drivers =~ ^[Nn]$ ]]; then
+            BUILD_DRIVERS=false
+            DRIVER_PKG=$PKG_CURRENT
         fi
-        log_info "Nothing has been installed yet."
-        exit 1
     fi
 fi
 
-# Build novacomd
-echo ""
-log_step "2/5 - Building components..."
-echo ""
-log_info "Building novacomd..."
-log_info "(Some warnings are normal and safe to ignore if the build succeeds)"
-cd "$SCRIPT_DIR/novacomd"
-# Always build from clean.
-#
-# The compiler writes .d dependency files recording ABSOLUTE paths to system
-# headers. If the build directory came from another machine -- or from before a
-# toolchain upgrade on this one -- those paths no longer exist and make dies
-# with "No rule to make target '/.../stdlib.h'" before compiling anything. The
-# build directories are gitignored, so this only bites when the tree is copied
-# rather than cloned, which is exactly what people do across dev machines.
-# A full rebuild takes seconds, so there is no reason to be clever here.
-make spotless >/dev/null 2>&1 || make clean >/dev/null 2>&1 || true
-if ! make host; then
-    log_error "Failed to build novacomd"
-    exit 1
-fi
-log_success "novacomd built successfully"
+if [ "$BUILD_DRIVERS" = true ]; then
+    # Check for required tools
+    echo ""
+    log_info "Checking for required build tools..."
+    if [ "$PLATFORM" = "macos" ]; then
+        if ! command -v make >/dev/null 2>&1; then
+            log_error "make not found - required for building"
+            log_info "Install Xcode Command Line Tools: xcode-select --install"
+            exit 1
+        fi
+        log_success "make is available"
 
-# Build novacom
-echo ""
-log_info "Building novacom..."
-log_info "(Some warnings are normal and safe to ignore if the build succeeds)"
-cd "$SCRIPT_DIR/novacom"
-# See the note above novacomd's "make clean" -- same reasoning.
-make spotless >/dev/null 2>&1 || make clean >/dev/null 2>&1 || true
-if ! make; then
-    log_error "Failed to build novacom"
-    exit 1
-fi
-log_success "novacom built successfully"
+        # Check for libusb-compat (non-fatal warning)
+        # Use $BREW_CMD to run as the original user when running via sudo
+        if ! $BREW_CMD list --versions libusb-compat >/dev/null 2>&1; then
+            log_error "libusb-compat not found - required for building"
+            log_info "Install libusb-compat via Homebrew (install Homebrew if needed first!)"
+            exit 1
+        else
+            log_success "libusb-compat is installed ($($BREW_CMD list --versions libusb-compat))"
+        fi
+    else
+        if ! command -v make >/dev/null 2>&1; then
+            log_error "make not found - required for building"
+            exit 1
+        fi
+        log_success "Build tools available"
 
-# Install novacomd
-echo ""
-log_step "3/5 - Installing novacomd..."
-echo ""
-cd "$SCRIPT_DIR/novacomd"
-if [ ! -f "install-$PLATFORM.sh" ]; then
-    log_error "Installer not found: novacomd/install-$PLATFORM.sh"
-    exit 1
-fi
+        # Check for the libusb headers novacomd builds against. On Linux it uses the
+        # libusb-0.1 API (<usb.h>, -lusb), which modern distros ship as
+        # "libusb-compat" next to libusb-1.0. libusb-1.0 on its own is not enough:
+        # Arch, for one, installs it by default, and the build would fail later with
+        # a bare compiler error instead of this message.
+        HAVE_USB_HEADERS=false
+        if [ -f /usr/include/usb.h ] || [ -f /usr/local/include/usb.h ]; then
+            HAVE_USB_HEADERS=true
+        elif command -v pkg-config >/dev/null 2>&1 && pkg-config --exists libusb 2>/dev/null; then
+            HAVE_USB_HEADERS=true
+        fi
 
-if ! ./install-$PLATFORM.sh; then
-    log_error "Failed to install novacomd"
-    exit 1
-fi
-log_success "novacomd installed"
-
-# Install novacom
-echo ""
-log_step "Installing novacom..."
-echo ""
-cd "$SCRIPT_DIR/novacom"
-if [ ! -f "install-$PLATFORM.sh" ]; then
-    log_error "Installer not found: novacom/install-$PLATFORM.sh"
-    exit 1
+        if [ "$HAVE_USB_HEADERS" != true ]; then
+            log_error "libusb-0.1 (libusb-compat) development headers not found - required for building novacomd"
+            log_info "novacomd needs <usb.h>; libusb-1.0 alone is not enough."
+            if command -v xbps-install >/dev/null 2>&1; then
+                log_info "Void: sudo xbps-install -S libusb-devel libusb-compat-devel"
+            elif command -v apt-get >/dev/null 2>&1; then
+                log_info "Ubuntu/Debian: sudo apt-get install libusb-dev"
+            elif command -v dnf >/dev/null 2>&1; then
+                log_info "Fedora/RHEL: sudo dnf install libusb-compat-0.1-devel"
+            elif command -v pacman >/dev/null 2>&1; then
+                log_info "Arch: sudo pacman -S --needed base-devel libusb-compat"
+            else
+                log_info "Install your distro's libusb-compat (libusb-0.1) development package and retry"
+            fi
+            log_info "Nothing has been installed yet."
+            exit 1
+        fi
+    fi
 fi
 
-if ! ./install-$PLATFORM.sh; then
-    log_error "Failed to install novacom"
-    exit 1
+if [ "$BUILD_DRIVERS" = true ]; then
+    # Build novacomd
+    echo ""
+    log_step "2/5 - Building components..."
+    echo ""
+    log_info "Building novacomd..."
+    log_info "(Some warnings are normal and safe to ignore if the build succeeds)"
+    cd "$SCRIPT_DIR/novacomd"
+    # Always build from clean.
+    #
+    # The compiler writes .d dependency files recording ABSOLUTE paths to system
+    # headers. If the build directory came from another machine -- or from before a
+    # toolchain upgrade on this one -- those paths no longer exist and make dies
+    # with "No rule to make target '/.../stdlib.h'" before compiling anything. The
+    # build directories are gitignored, so this only bites when the tree is copied
+    # rather than cloned, which is exactly what people do across dev machines.
+    # A full rebuild takes seconds, so there is no reason to be clever here.
+    make spotless >/dev/null 2>&1 || make clean >/dev/null 2>&1 || true
+    if ! make host; then
+        log_error "Failed to build novacomd"
+        exit 1
+    fi
+    log_success "novacomd built successfully"
+
+    # Build novacom
+    echo ""
+    log_info "Building novacom..."
+    log_info "(Some warnings are normal and safe to ignore if the build succeeds)"
+    cd "$SCRIPT_DIR/novacom"
+    # See the note above novacomd's "make clean" -- same reasoning.
+    make spotless >/dev/null 2>&1 || make clean >/dev/null 2>&1 || true
+    if ! make; then
+        log_error "Failed to build novacom"
+        exit 1
+    fi
+    log_success "novacom built successfully"
+
+    # Install novacomd
+    echo ""
+    log_step "3/5 - Installing novacomd..."
+    echo ""
+    cd "$SCRIPT_DIR/novacomd"
+    if [ ! -f "install-$PLATFORM.sh" ]; then
+        log_error "Installer not found: novacomd/install-$PLATFORM.sh"
+        exit 1
+    fi
+
+    if ! ./install-$PLATFORM.sh; then
+        log_error "Failed to install novacomd"
+        exit 1
+    fi
+    log_success "novacomd installed"
+
+    # Install novacom
+    echo ""
+    log_step "Installing novacom..."
+    echo ""
+    cd "$SCRIPT_DIR/novacom"
+    if [ ! -f "install-$PLATFORM.sh" ]; then
+        log_error "Installer not found: novacom/install-$PLATFORM.sh"
+        exit 1
+    fi
+
+    if ! ./install-$PLATFORM.sh; then
+        log_error "Failed to install novacom"
+        exit 1
+    fi
+    log_success "novacom installed"
+else
+    echo ""
+    log_step "2/5 - Building components... skipped"
+    log_step "3/5 - Installing novacomd and novacom... skipped: keeping the driver package $DRIVER_PKG"
 fi
-log_success "novacom installed"
 
 # Install SDK
 echo ""
@@ -356,8 +384,13 @@ log_success "Installation Complete!"
 echo "=========================================="
 echo ""
 log_info "All components have been installed:"
-echo "  ✓ novacomd - Device communication daemon"
-echo "  ✓ novacom  - Device communication client"
+if [ "$BUILD_DRIVERS" = true ]; then
+    echo "  ✓ novacomd - Device communication daemon"
+    echo "  ✓ novacom  - Device communication client"
+else
+    echo "  ✓ novacomd - Device communication daemon (kept: driver package $DRIVER_PKG)"
+    echo "  ✓ novacom  - Device communication client (kept: driver package $DRIVER_PKG)"
+fi
 echo "  ✓ SDK      - webOS development tools"
 if [ "$PDK_INSTALLED" = true ]; then
     echo "  ✓ PDK      - Native plug-in headers and device libraries (/opt/PalmPDK)"
