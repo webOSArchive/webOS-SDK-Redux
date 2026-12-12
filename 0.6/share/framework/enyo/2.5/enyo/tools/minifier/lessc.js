@@ -1,4 +1,5 @@
 /* jshint node: true */
+require("../ensure-deps")();
 var
 	fs = require("fs"),
 	path = require("path"),

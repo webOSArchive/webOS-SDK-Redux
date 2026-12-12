@@ -1,0 +1,9 @@
+{
+  "name": "enyo-tools",
+  "private": true,
+  "description": "What Enyo's build tools (deploy.js, minify, lessc) need from npm. ensure-deps.js installs it when node_modules is missing.",
+  "dependencies": {
+    "nopt": "2.1.2",
+    "shelljs": "0.8.5"
+  }
+}

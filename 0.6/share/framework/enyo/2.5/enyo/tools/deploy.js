@@ -69,7 +69,8 @@ command is run, so do not store any source code in either location.
 
  */
 
-// Load dependencies
+// Load dependencies, installing them first if this copy of Enyo left them out
+require('./ensure-deps')();
 var nopt = require("nopt"),
 	path = require('path'),
 	fs = require('fs'),

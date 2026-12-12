@@ -1,0 +1,9 @@
+{
+  "name": "enyo-minifier",
+  "private": true,
+  "description": "What Enyo's minifier needs from npm (nopt comes from tools/). ensure-deps.js installs it when node_modules is missing.",
+  "dependencies": {
+    "less": "1.7.0",
+    "uglify-js": "2.8.29"
+  }
+}
