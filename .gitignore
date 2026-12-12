@@ -3,6 +3,7 @@ novacomd/build-novacomd
 novacom/build-novacom
 set-apple-vars.sh
 *.pkg
+*.exe
 
 # Build output: the macOS .pkgs, the Windows wizard, release checklists
 installers/
