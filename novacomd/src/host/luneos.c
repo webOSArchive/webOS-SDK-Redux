@@ -547,7 +547,7 @@ static void build_run(str_t *b, const command_t *c)
 
 static void build_get(str_t *b, const char *path)
 {
-	if (strcmp(path, "/etc/palm-build-info") == 0) {
+	if (strcmp(path, "/etc/palm-build-info") == 0 || strcmp(path, "etc/palm-build-info") == 0) {
 		/* Where there is none: LuneOS by name, which webos-tools.jar recognises. */
 		str_cat(b,
 			"printf K; P=/etc/palm-build-info; [ -e $P ] && exec cat $P; "
@@ -590,6 +590,10 @@ static void serve_shell(int client, const char *serial, int kind, const char *mo
 	for (;;) {
 		struct pollfd fds[2];
 		int nfds = started ? 2 : 1;
+		/* poll() leaves the client's revents alone until it is polled, and the device's answer
+		 * can start the command part way through this pass: stack garbage there would have
+		 * read_packet wait for a client that has nothing to say (a hang, on Windows' build). */
+		memset(fds, 0, sizeof(fds));
 		fds[0].fd = dev;
 		fds[0].events = POLLIN;
 		fds[1].fd = client;
