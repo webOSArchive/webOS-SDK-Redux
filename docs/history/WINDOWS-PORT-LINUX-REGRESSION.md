@@ -151,7 +151,7 @@ or the device side, not novacomd. It was not investigated further.
 
 ### `/proc/nduid` inside Lunacy
 
-[LUNACY.md](LUNACY.md) says Lunacy reports its nduid "as a webOS device does
+[LUNACY.md](../../LUNACY.md) says Lunacy reports its nduid "as a webOS device does
 (`/proc/nduid`)". Inside Lunacy's webOS root, `cat /proc/nduid` fails with
 "No such file or directory", but novacomd still lists the device with an nduid.
 The doc's wording may be out of date.

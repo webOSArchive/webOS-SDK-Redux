@@ -42,7 +42,7 @@ The easiest, and most common deployment will use all four parts, but you can als
   it as `local luna-de`, and `palm-install`, `palm-launch`, `palm-log` and `palm-run` work against
   `-d luna-de`. `novacomd -L` turns this off. See [LUNACY.md](LUNACY.md#luna-de).
 - **novacomd builds with gcc 15** (Fedora 42, Arch and other distros whose compiler defaults
-  to C23), which 0.4.1 didn't. See [GCC15-C23-BOOL.md](GCC15-C23-BOOL.md).
+  to C23), which 0.4.1 didn't. See [GCC15-C23-BOOL.md](docs/history/GCC15-C23-BOOL.md).
 - **Enyo and Mojo fixes from Lunacy** (Enyo's 0013 to 0017, Mojo's 0005 and
   compat-mutation-events): the spinner at high density, scrolling at 120 Hz, WebViews in frames,
   dashboards at any width, a dashboard's count on one line, removal events in order. See
@@ -71,7 +71,7 @@ A Windows release: Windows now gets what macOS and Linux got in 0.4. Thanks to
   macOS and Linux. The SDK folder is renamed `0.4.1` to follow the
   versioning convention.
 - Known issue: novacomd doesn't build with gcc 15 or later on Linux (C23 makes
-  `bool` a keyword). This predates the port. See [GCC15-C23-BOOL.md](GCC15-C23-BOOL.md).
+  `bool` a keyword). This predates the port. See [GCC15-C23-BOOL.md](docs/history/GCC15-C23-BOOL.md).
   *(Fixed in 0.5.)*
 
 ## What was new in 0.4

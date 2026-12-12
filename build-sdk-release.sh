@@ -300,7 +300,6 @@ if [ $MAC = 0 ]; then MACS="arm64 x86_64"
 elif [ "$ARCH" = arm64 ]; then MACS=x86_64
 else MACS=arm64; fi
 NOTES_FROM=${LAST_TAG:-$(git rev-list --max-parents=0 HEAD | tail -1)}
-git log --no-merges --format='- %s' "$NOTES_FROM"..HEAD > "$OUT/commits-since-$NOTES_FROM.txt"
 DE_OK="no"
 [ -n "$LUNACY_REV" ] && git -C "$LUNACY" merge-base --is-ancestor "$LUNACY_REV" origin/luna-de 2>/dev/null && DE_OK=yes
 DE_VER=$(git -C "$LUNACY" show origin/luna-de:DesktopLuna/package.json 2>/dev/null | sed -n 's/.*"version": *"\(.*\)".*/\1/p')
@@ -406,7 +405,7 @@ In Lunacy:
 
 ## Release notes
 
-- [ ] Write "What's new in $NEW" at the top of README.md (commits since $NOTES_FROM: \`commits-since-$NOTES_FROM.txt\` here), and commit it on main
+- [ ] Write "What's new in $NEW" at the top of README.md (the commits since $NOTES_FROM: \`git log --no-merges --format='- %s' $NOTES_FROM..HEAD\`), and commit it on main
 - [ ] The notes give each asset's SHA-256
 
 ## Test on devices

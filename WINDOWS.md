@@ -357,7 +357,7 @@ Adoptium link it uses was checked to resolve to the Temurin 21 JRE `.msi`).
 
 On Linux, the port's shared-code changes were A/B tested
 against `main` with no regressions; see
-[WINDOWS-PORT-LINUX-REGRESSION.md](WINDOWS-PORT-LINUX-REGRESSION.md).
+[WINDOWS-PORT-LINUX-REGRESSION.md](docs/history/WINDOWS-PORT-LINUX-REGRESSION.md).
 
 ## Known gaps
 

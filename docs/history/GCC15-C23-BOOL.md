@@ -27,7 +27,7 @@ it, because it was the first build with a gcc this new.
 ## Picking this up
 
 This file is on the `windows-novacomd` branch, which also carries the whole
-Windows port of novacomd (see [WINDOWS.md](WINDOWS.md), "novacomd on Windows").
+Windows port of novacomd (see [WINDOWS.md](../../WINDOWS.md), "novacomd on Windows").
 So step 2 of the fix below applies on this branch.
 
 To build the Windows side again, on Windows:
