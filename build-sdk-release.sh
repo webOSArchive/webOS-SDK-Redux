@@ -6,7 +6,7 @@
 #   ./build-sdk-release.sh [--dry-run] [--version X.Y[.Z]] [--notarize] [--yes]
 #                          [--lunacy <path>] [--touchpad <path>] [--enyo2 <path>]
 #
-# On a branch release-<version>, it:
+# On main (where the other machines pick it up), it:
 #   1. renames the SDK folder to the new version, repoints Current, and updates the lines in
 #      CLAUDE.md, README.md and SDK-VERSION-DETECTION.md that name the current version;
 #   2. rebuilds the frameworks (update-frameworks.sh from Lunacy, update-enyo2.sh from the forks);
@@ -16,7 +16,7 @@
 #      builds its driver .pkg and checks what it carries;
 # committing each step, and then writes release-out/<version>/CHECKLIST.md: the Macs' .pkgs
 # still to build, the Windows wizard, Luna DE, the README's notes, testing on devices, and publishing.
-# It never merges, tags, pushes or publishes: those wait for the maintainer.
+# It never pushes, tags or publishes: those wait for the maintainer.
 #
 # --dry-run checks and shows the plan without changing anything; --yes answers yes to every
 # question. The paths default to ../Lunacy, Lunacy's Workbench/vendor/touchpad, and the enyo2
@@ -76,9 +76,9 @@ OLD=$(basename "$(readlink Current)")
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "the working tree has uncommitted changes"
 BRANCH=$(git branch --show-current)
 git fetch -q origin || warn "couldn't fetch origin: checks against origin/main may be out of date"
-[ "$BRANCH" = main ] || warn "on branch $BRANCH, not main; the release branch starts from here"
+[ "$BRANCH" = main ] || die "on branch $BRANCH: releases are made on main"
 BEHIND=$(git rev-list --count HEAD..origin/main)
-[ "$BEHIND" = 0 ] || warn "origin/main has $BEHIND commit(s) this branch doesn't"
+[ "$BEHIND" = 0 ] || die "origin/main has $BEHIND commit(s) this checkout doesn't: pull first"
 LAST_TAG=$(git describe --tags --abbrev=0 --match '*-Release' 2>/dev/null || true)
 note "SDK $OLD, last release ${LAST_TAG:-none}, building on $ARCH"
 
@@ -137,8 +137,6 @@ echo "$NEW" | grep -Eq '^[0-9]+(\.[0-9]+){1,2}$' || die "'$NEW' is not a version
 [ ! -e "$NEW" ] || die "$NEW already exists in the repository"
 git rev-parse -q --verify "refs/tags/$NEW-Release" >/dev/null && die "tag $NEW-Release already exists"
 git ls-remote --exit-code --tags origin "$NEW-Release" >/dev/null 2>&1 && die "tag $NEW-Release already exists on GitHub"
-REL=release-$NEW
-git rev-parse -q --verify "refs/heads/$REL" >/dev/null && die "branch $REL already exists"
 OUT="$REPO/release-out/$NEW"
 
 PKG_NEW=$PKG_OLD
@@ -165,7 +163,7 @@ if [ $WIN_STALE = 1 ]; then
 fi
 
 say "Plan for $NEW"
-note "branch $REL from $BRANCH ($(git rev-parse --short HEAD))"
+note "on main, from $(git rev-parse --short HEAD)"
 note "1. git mv $OLD $NEW, Current -> ./$NEW, version lines in the docs"
 note "2. frameworks: update-frameworks.sh (Lunacy $(git -C "$LUNACY" rev-parse --short HEAD)), update-enyo2.sh (${ENYO2:-GitHub})"
 [ $BUILD_WIN = 1 ] && note "3. windows/novacomd.exe cross-compiled with $(basename "$ENGINE"), stamp novacomd-redux-$NEW-<commit>" ||
@@ -180,7 +178,6 @@ ask "Go ahead?" n || die "stopped; nothing changed"
 
 # ---------------------------------------------------------------- 1. version
 say "1. Version folder and docs"
-git checkout -q -b "$REL"
 mkdir -p "$OUT"
 git mv "$OLD" "$NEW"
 ln -sfn "./$NEW" Current
@@ -326,7 +323,7 @@ if [ $BUILD_PKG = 1 ]; then
         OTHER_PKG="$OTHER_PKG
 On $who:
 
-    git fetch && git checkout $REL
+    git checkout main && git pull
     ./build-driver-installer-mac.sh --notarize
     pkgutil --expand-full novacom-installer-$a.pkg /tmp/p
     strings \$(find /tmp/p -name novacomd -type f) | grep -e novacomd-$PKG_NEW -e lunacy -e luneos
@@ -350,8 +347,8 @@ WARN_BLOCK=""; [ -z "$WARNINGS" ] || WARN_BLOCK=$(printf '\n**Warnings from the 
 cat > "$OUT/CHECKLIST.md" <<EOF
 # Releasing $NEW
 
-Prepared $(date +%Y-%m-%d) on $(hostname -s 2>/dev/null || hostname) ($(uname) $ARCH), branch \`$REL\` at \`$(git rev-parse --short HEAD)\`.
-Nothing is merged, tagged, pushed or published yet.
+Prepared $(date +%Y-%m-%d) on $(hostname -s 2>/dev/null || hostname) ($(uname) $ARCH), main at \`$(git rev-parse --short HEAD)\`.
+Nothing is pushed, tagged or published yet.
 $WARN_BLOCK
 
 ## Done on this machine
@@ -365,9 +362,11 @@ $WARN_BLOCK
 
 $DRIVER_LINE
 
-## Push the branch
+## Push main
 
-    git push -u origin $REL
+The other machines build from it, so this comes first.
+
+    git push origin main
 
 ## The macOS driver packages
 
@@ -408,7 +407,7 @@ In Lunacy:
 
 ## Release notes
 
-- [ ] Write "What's new in $NEW" at the top of README.md (commits since $NOTES_FROM: \`commits-since-$NOTES_FROM.txt\` here), and commit it on \`$REL\`
+- [ ] Write "What's new in $NEW" at the top of README.md (commits since $NOTES_FROM: \`commits-since-$NOTES_FROM.txt\` here), and commit it on main
 - [ ] The notes give each asset's SHA-256
 
 ## Test on devices
@@ -420,7 +419,6 @@ In Lunacy:
 
 ## Publish (with the maintainer's go-ahead)
 
-    git checkout main && git merge --ff-only $REL && git push origin main
     git tag $NEW-Release && git push origin $NEW-Release
     gh release create $NEW-Release --draft --title "PalmSDK $NEW" --notes-file <notes>
     gh release upload $NEW-Release novacom-installer-arm64.pkg novacom-installer-x86_64.pkg \\
@@ -430,4 +428,4 @@ In Lunacy:
 EOF
 note "$OUT/CHECKLIST.md"
 [ -n "$WARNINGS" ] && printf '\n   Warnings:%s\n' "$WARNINGS"
-say "Done: branch $REL is ready for the checklist"
+say "Done: main is ready for the checklist (push it)"

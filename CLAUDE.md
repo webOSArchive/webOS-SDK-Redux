@@ -323,7 +323,7 @@ from the Mac side.
 ## Making a release
 
 `./build-sdk-release.sh` (macOS or Debian-based Linux; `--dry-run` first) asks for the new
-version and, on a branch `release-<version>`, does what one machine can: `git mv`s the SDK folder
+version and, on main, does what one machine can: `git mv`s the SDK folder
 and repoints `Current`, updates the docs' current-version lines (a fixed list in the script, each
 of which must match), regenerates the frameworks (`update-frameworks.sh`, `update-enyo2.sh`),
 cross-compiles `windows/novacomd.exe` if novacomd's sources moved on since the build WINDOWS.md
@@ -332,7 +332,7 @@ drivers changed since the last release and, on a Mac, builds and checks its `.pk
 each step and writes `release-out/<version>/CHECKLIST.md` (gitignored) for the rest: the other
 Mac's `.pkg`, the Windows wizard, Luna DE (bring Lunacy's `luna-de` up to the Lunacy revision the
 frameworks came from, build every target, attach), the README's notes, device tests and
-publishing. It never merges, tags, pushes or publishes. If the docs change shape and a
+publishing. It never pushes, tags or publishes. If the docs change shape and a
 version line stops matching, update the script's list.
 
 ## SDK command-line tools
