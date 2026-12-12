@@ -423,11 +423,23 @@ PLIST_DEST="/Library/LaunchDaemons/com.palm.novacomd.plist"
 
 log_info "Installing launchd service..."
 
-# Stop and unload existing service if present
-if launchctl list | grep -q "com.palm.novacomd" 2>/dev/null; then
-    log_info "Stopping existing novacomd service..."
-    launchctl stop com.palm.novacomd 2>/dev/null || true
-    launchctl unload "$PLIST_DEST" 2>/dev/null || true
+# Replace the running novacomd, not just its files. A com.palm.novacomd that is still loaded
+# would make the load below fail and keep the old binary running until the next reboot (the
+# same fix as novacomd/install-macos.sh's, 2a4e7a1). bootout is the current call; unload is the
+# fallback for old macOS. Then stop any novacomd launchd doesn't manage (one started by hand or
+# by an older install), which would hold port 6968 and answer in the new one's place.
+if launchctl print system/com.palm.novacomd >/dev/null 2>&1 || launchctl list com.palm.novacomd >/dev/null 2>&1; then
+    log_info "Stopping the existing com.palm.novacomd service..."
+    launchctl bootout system/com.palm.novacomd 2>/dev/null || launchctl unload "$PLIST_DEST" 2>/dev/null || true
+fi
+for i in 1 2 3 4 5; do
+    pgrep -x novacomd >/dev/null || break
+    [ $i = 1 ] && log_info "Stopping novacomd processes still running..."
+    pkill -x novacomd 2>/dev/null || true
+    sleep 1
+done
+if pgrep -x novacomd >/dev/null; then
+    pkill -9 -x novacomd 2>/dev/null || true
     sleep 1
 fi
 
@@ -460,26 +472,25 @@ chmod 644 "$PLIST_DEST"
 chown root:wheel "$PLIST_DEST"
 log_success "Launchd plist created"
 
-# Load and start the service
+# Load and start the service, then make sure the new novacomd is the one running. A failure
+# fails the install, so Installer says so, rather than leaving the old daemon (or none) behind.
 log_info "Loading and starting novacomd service..."
-if launchctl load "$PLIST_DEST" 2>/dev/null; then
-    log_success "Service loaded!"
-
-    # Give it a moment to start
-    sleep 2
-
-    # Verify it's running
-    if launchctl list | grep -q "com.palm.novacomd"; then
-        log_success "novacomd service is running"
-    else
-        log_warning "Service loaded but may not be running"
-        log_info "Check status with: sudo launchctl list | grep novacomd"
-        log_info "Check logs at: /var/log/novacomd.log"
-    fi
-else
-    log_warning "Failed to load service automatically"
-    log_info "Load manually with: sudo launchctl load $PLIST_DEST"
+launchctl bootstrap system "$PLIST_DEST" 2>/dev/null || launchctl load "$PLIST_DEST" 2>/dev/null || true
+launchctl kickstart -k system/com.palm.novacomd 2>/dev/null || true
+for i in 1 2 3 4 5; do
+    PID=$(pgrep -x novacomd | head -1)
+    [ -n "$PID" ] && break
+    sleep 1
+done
+if [ -z "$PID" ]; then
+    log_error "novacomd didn't start. See /var/log/novacomd.log"
+    exit 1
 fi
+if [ "$(ps -o comm= -p "$PID")" != "/usr/local/bin/novacomd" ]; then
+    log_error "The novacomd running (pid $PID) is $(ps -o comm= -p "$PID"), not /usr/local/bin/novacomd"
+    exit 1
+fi
+log_success "novacomd is running: $(/usr/local/bin/novacomd -V 2>&1 | head -1)"
 
 echo ""
 log_success "Installation complete!"
