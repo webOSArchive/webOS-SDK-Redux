@@ -98,7 +98,7 @@ later. `patch-webos-tools-version.py` applies this along with the webOS CE fix; 
 
 ## Luna DE
 
-[Luna DE](https://github.com/webOSArchive/Lunacy/blob/luna-de/Docs/luna-de.md) is Lunacy's
+[Luna DE](https://github.com/webOSArchive/Lunacy/blob/main/Docs/luna-de.md) is Lunacy's
 desktop shell: the same webOS apps, bus and services, on Linux, macOS and Windows, for
 developers. It speaks the same device protocol, and novacomd finds it on the same machine with
 no adb and no emulator:

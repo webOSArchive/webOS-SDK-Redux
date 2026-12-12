@@ -11,7 +11,42 @@ The SDK consists of four parts, most of which were initially distributed separat
 
 The easiest, and most common deployment will use all four parts, but you can also pick and choose based on your needs.
 
-## What's new in 0.5.2
+## What's new in 0.6
+
+- **LuneOS in every installer.** The macOS driver packages (3.1.0.3) and the Windows setup
+  wizard now carry the novacomd that finds [LuneOS](https://www.webos-ports.org) devices, which
+  in 0.5.2 only a source build had. Tested from macOS, Intel and Apple Silicon. See
+  [LuneOS](#luneos) below.
+  - **Install the 0.6 SDK as well as the drivers.** The tools recognise LuneOS from 0.5.2's
+    `webos-tools.jar` on, and the driver packages don't touch the SDK, so an older SDK still
+    fails with `unrecognized device version`. `install.sh` updates it.
+- **LuneOS devices are listed by their webOS Community Account device id**, so the SDK and the
+  account's device list name a device the same way. The id changes after a data wipe. Devices
+  without the account service fall back to nyx's nduid, as LuneOS's own services use.
+- **Enyo 2.5, with Onyx and Layout,** joins Enyo 1.0 and Mojo in `share/framework/enyo/2.5`:
+  the Enyo that webOSArchive's cross-platform apps (Check Mate, FeedSpider 2, Claude Chat, the
+  enyo2-bootplate) run on legacy webOS, LuneOS, Android and the web. Its build tool,
+  `enyo/tools/deploy.js`, now installs its own npm packages the first time it runs if they
+  are missing; the Windows installers leave them out, since their paths pass Windows'
+  260-character limit. See [FRAMEWORKS.md](FRAMEWORKS.md#enyo-25).
+- **Enyo and Mojo fixes:**
+  - Enyo: a tap no longer arrives twice in a desktop browser (popups closing as they opened,
+    toggle buttons flipping back), and double-tap zoom still works.
+  - Enyo: Onyx's border-image controls draw in a desktop preview.
+  - Mojo: a closed scene's menu stops reacting to its card being activated.
+- **The macOS driver package replaces a running novacomd.** Installing over a running service
+  could leave the old novacomd running until a reboot, while Installer reported success. Now
+  it restarts the service and checks that the new novacomd is running, or the install fails.
+  The packages also no longer install stray `._` files beside the programs in
+  `/usr/local/bin`.
+- **`install.sh` keeps the signed driver package** when the one installed is this release's,
+  rather than replacing it with an unsigned build from source of the same code.
+- **Enter picks the recommended choice** at the installers' menus, instead of stopping the
+  install with "Invalid choice".
+- **Luna DE 0.6.0**, built with the same Enyo and Mojo as this SDK. See [Luna DE](#luna-de)
+  below.
+
+## What was new in 0.5.2
 
 - **LuneOS devices (experimental).** [LuneOS](https://www.webos-ports.org), the community's
   webOS for phones and tablets that shipped with Android, works with every tool. novacomd finds
@@ -32,9 +67,9 @@ The easiest, and most common deployment will use all four parts, but you can als
   macOS and Linux.
 - Enyo: PasswordInput gains a Show/Hide control, from Lunacy's patch series.
 
-## What's new in 0.5
+## What was new in 0.5
 
-- **Luna DE.** [Luna DE](https://github.com/webOSArchive/Lunacy/blob/luna-de/Docs/luna-de.md),
+- **Luna DE.** [Luna DE](https://github.com/webOSArchive/Lunacy/blob/main/Docs/luna-de.md),
   Lunacy's desktop shell, runs webOS apps on Linux, macOS and Windows: the TouchPad's launcher,
   cards and Just Type, the bus, db8 and JS services, for developing and testing apps without a
   device. Its packages are part of this release. See [Luna DE](#luna-de) below.
