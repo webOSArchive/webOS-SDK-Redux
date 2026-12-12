@@ -198,9 +198,9 @@ DLLs) and unsigned:
 
 | | |
 | --- | --- |
-| Version (`novacomd -V`) | `novacomd-redux-0.6-b01d3e6` |
-| Built from | commit `b01d3e6` (the 0.6 release build) |
-| SHA-256 | `717a53efe6b2c7bc2459ac53a74093eb900946f1c026bae7fc0218fd77a396e3` |
+| Version (`novacomd -V`) | `novacomd-redux-0.6-9953272` |
+| Built from | commit `9953272` (the 0.6 release build) |
+| SHA-256 | `52144c8b2fee3e591967ba5ed98851d87a26136cbf26cc5fbd9b4766e0572aca` |
 | Toolchain | cross-compiled on Linux: Ubuntu 24.04's MinGW-w64 (gcc 13, msvcrt), libusb 1.0.27 (static, built from its release source) |
 
 To build it yourself, install [MSYS2](https://www.msys2.org/)

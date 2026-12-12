@@ -13,7 +13,7 @@ The easiest, and most common deployment will use all four parts, but you can als
 
 ## What's new in 0.6
 
-- **LuneOS in every installer.** The macOS driver packages (3.1.0.3) and the Windows setup
+- **LuneOS in every installer.** The macOS driver packages (3.1.0.4) and the Windows setup
   wizard now carry the novacomd that finds [LuneOS](https://www.webos-ports.org) devices, which
   in 0.5.2 only a source build had. Tested from macOS, Intel and Apple Silicon. See
   [LuneOS](#luneos) below.
