@@ -42,6 +42,8 @@ ChangesEnvironment=yes
 WizardStyle=modern
 Compression=lzma2/ultra64
 SolidCompression=yes
+; all build output goes in installers\ at the repo root (build.ps1 -OutputDir overrides it)
+OutputDir={#RepoRoot}\installers
 OutputBaseFilename=webOS-SDK-Redux-{#AppVersion}-Setup
 UninstallDisplayName=webOS SDK Redux {#AppVersion}
 VersionInfoDescription=webOS SDK Redux {#AppVersion} Setup
