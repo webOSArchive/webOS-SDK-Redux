@@ -1,4 +1,4 @@
-# PalmSDK 0.5.2 Overview
+# PalmSDK 0.6 Overview
 
 This is a modernization of the 2011-era webOS SDK and driver for the Palm/HP mobile operating system. It works with devices like the Palm Pre or the HP TouchPad on modern desktop platforms.
 
@@ -138,11 +138,11 @@ This is optional, but useful for some SDK operations and device troubleshooting
 If you want to build webOS applications, you'll need the SDK. You don't strictly have to install it, but it can be helpful to have it in your path. Typically you'll install this in the same place as novacom (if you built it).
 
 - Ensure you have installed novacomd and novacom
-- Run `./install-<platform>.sh` from the `0.5.2` folder
+- Run `./install-<platform>.sh` from the `0.6` folder
 
 The SDK ships in a numbered folder that changes with each release, with a
 `Current` symlink beside it. The installer mirrors that layout where it installs
-— `/opt/PalmSDK/Current -> /opt/PalmSDK/0.5.2` by default — and the `palm-*`
+— `/opt/PalmSDK/Current -> /opt/PalmSDK/0.6` by default — and the `palm-*`
 commands it puts on your PATH point *through* `Current`. Switching or rolling
 back a version is therefore one command, with no reinstall:
 
