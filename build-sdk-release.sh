@@ -14,7 +14,7 @@
 #      again (windows/cross-build-novacomd.sh) and updates its table in WINDOWS.md;
 #   4. if novacomd or novacom changed since the last release, bumps PKG_VERSION and, on a Mac,
 #      builds its driver .pkg and checks what it carries;
-# committing each step, and then writes release-out/<version>/CHECKLIST.md: the Macs' .pkgs
+# committing each step, and then writes installers/CHECKLIST-<version>.md: the Macs' .pkgs
 # still to build, the Windows wizard, Luna DE, the README's notes, testing on devices, and publishing.
 # It never pushes, tags or publishes: those wait for the maintainer.
 #
@@ -137,7 +137,7 @@ echo "$NEW" | grep -Eq '^[0-9]+(\.[0-9]+){1,2}$' || die "'$NEW' is not a version
 [ ! -e "$NEW" ] || die "$NEW already exists in the repository"
 git rev-parse -q --verify "refs/tags/$NEW-Release" >/dev/null && die "tag $NEW-Release already exists"
 git ls-remote --exit-code --tags origin "$NEW-Release" >/dev/null 2>&1 && die "tag $NEW-Release already exists on GitHub"
-OUT="$REPO/release-out/$NEW"
+OUT="$REPO/installers"
 
 PKG_NEW=$PKG_OLD
 BUILD_PKG=0
@@ -171,7 +171,7 @@ note "2. frameworks: update-frameworks.sh (Lunacy $(git -C "$LUNACY" rev-parse -
 if [ $BUILD_PKG = 0 ]; then note "4. no .pkg build (drivers unchanged)"
 elif [ $MAC = 1 ]; then note "4. PKG_VERSION $PKG_OLD -> $PKG_NEW; novacom-installer-$ARCH.pkg ${NOTARIZE:-(unsigned)}"
 else note "4. PKG_VERSION $PKG_OLD -> $PKG_NEW; both Macs build their .pkg (checklist)"; fi
-note "5. checklist in release-out/$NEW/CHECKLIST.md"
+note "5. checklist in installers/CHECKLIST-$NEW.md"
 [ -n "$WARNINGS" ] && printf '\n   Warnings:%s\n' "$WARNINGS"
 if [ $DRY = 1 ]; then say "Dry run: nothing changed"; exit 0; fi
 ask "Go ahead?" n || die "stopped; nothing changed"
@@ -284,7 +284,6 @@ if [ $BUILD_PKG = 1 ] && [ $MAC = 0 ]; then
 elif [ $BUILD_PKG = 1 ]; then
     ./build-driver-installer-mac.sh $NOTARIZE
     PKG_FILE="$OUT/novacom-installer-$ARCH.pkg"
-    mv "novacom-installer-$ARCH.pkg" "$PKG_FILE"
     X=$(mktemp -d); pkgutil --expand-full "$PKG_FILE" "$X/p" >/dev/null
     D=$(find "$X/p" -type f -name novacomd -perm -u+x | head -1)
     strings "$D" | grep -q "novacomd-$PKG_NEW" || die "the .pkg's novacomd isn't stamped novacomd-$PKG_NEW"
@@ -301,7 +300,7 @@ if [ $MAC = 0 ]; then MACS="arm64 x86_64"
 elif [ "$ARCH" = arm64 ]; then MACS=x86_64
 else MACS=arm64; fi
 NOTES_FROM=${LAST_TAG:-$(git rev-list --max-parents=0 HEAD | tail -1)}
-git log --no-merges --format='- %s' "$NOTES_FROM"..HEAD -- . ':!release-out' > "$OUT/commits-since-$NOTES_FROM.txt"
+git log --no-merges --format='- %s' "$NOTES_FROM"..HEAD > "$OUT/commits-since-$NOTES_FROM.txt"
 DE_OK="no"
 [ -n "$LUNACY_REV" ] && git -C "$LUNACY" merge-base --is-ancestor "$LUNACY_REV" origin/luna-de 2>/dev/null && DE_OK=yes
 DE_VER=$(git -C "$LUNACY" show origin/luna-de:DesktopLuna/package.json 2>/dev/null | sed -n 's/.*"version": *"\(.*\)".*/\1/p')
@@ -325,13 +324,13 @@ On $who:
 
     git checkout main && git pull
     ./build-driver-installer-mac.sh --notarize
-    pkgutil --expand-full novacom-installer-$a.pkg /tmp/p
+    pkgutil --expand-full installers/novacom-installer-$a.pkg /tmp/p
     strings \$(find /tmp/p -name novacomd -type f) | grep -e novacomd-$PKG_NEW -e lunacy -e luneos
 
 - [ ] \`novacom-installer-$a.pkg\` built, notarized and checked
 "
     done
-    if [ $MAC = 1 ]; then PKG_DONE="\`novacom-installer-$ARCH.pkg\` (PKG_VERSION $PKG_NEW${NOTARIZE:+, notarized}), in this folder"
+    if [ $MAC = 1 ]; then PKG_DONE="\`novacom-installer-$ARCH.pkg\` (PKG_VERSION $PKG_NEW${NOTARIZE:+, notarized}), in installers/"
     else PKG_DONE="PKG_VERSION $PKG_OLD -> $PKG_NEW (the .pkgs are built on the Macs, below)"; fi
 else
     OTHER_PKG="- [ ] Nothing to build: re-attach $LAST_TAG's \`.pkg\`s"
@@ -344,7 +343,7 @@ DE_STATE=$([ "$DE_OK" = yes ] && echo "already contains it" || echo "**does not 
 DE_PENDING=""; [ -z "$PENDING" ] || DE_PENDING=", and Lunacy has taken lunacy-pending's $PENDING"
 WARN_BLOCK=""; [ -z "$WARNINGS" ] || WARN_BLOCK=$(printf '\n**Warnings from the build:**%s\n' "$WARNINGS")
 
-cat > "$OUT/CHECKLIST.md" <<EOF
+cat > "$OUT/CHECKLIST-$NEW.md" <<EOF
 # Releasing $NEW
 
 Prepared $(date +%Y-%m-%d) on $(hostname -s 2>/dev/null || hostname) ($(uname) $ARCH), main at \`$(git rev-parse --short HEAD)\`.
@@ -378,7 +377,7 @@ On the Windows machine (git stays on the Mac when the VM shares its tree):
 
     powershell -ExecutionPolicy Bypass -File installer-windows\\build.ps1
 
-- [ ] \`installer-windows\\Output\\webOS-SDK-Redux-$NEW-Setup.exe\` built; SHA-256 recorded for the notes
+- [ ] \`installers\\webOS-SDK-Redux-$NEW-Setup.exe\` built; SHA-256 recorded for the notes
 - [ ] Installed: \`sc qc NovacomD\` points at \`...\\PalmSDK\\novacomd\\novacomd.exe\`; \`netstat -ano | findstr 6968\` shows a listener; \`novacomd -V\` says \`$WIN_STAMP\`
 - [ ] \`novacom -l\` and \`palm-install --device-list\` list the device (or an empty list, not an error)
 - [ ] Uninstalled: \`sc qc NovacomD\` shows HP's path, **in quotes**
@@ -421,11 +420,11 @@ In Lunacy:
 
     git tag $NEW-Release && git push origin $NEW-Release
     gh release create $NEW-Release --draft --title "PalmSDK $NEW" --notes-file <notes>
-    gh release upload $NEW-Release novacom-installer-arm64.pkg novacom-installer-x86_64.pkg \\
-        webOS-SDK-Redux-$NEW-Setup.exe luna-de-<version>-* Lunacy-<version>-gpl-sources.tar
+    gh release upload $NEW-Release installers/novacom-installer-arm64.pkg installers/novacom-installer-x86_64.pkg \\
+        installers/webOS-SDK-Redux-$NEW-Setup.exe luna-de-<version>-* Lunacy-<version>-gpl-sources.tar
 
 - [ ] Draft checked, then published
 EOF
-note "$OUT/CHECKLIST.md"
+note "$OUT/CHECKLIST-$NEW.md"
 [ -n "$WARNINGS" ] && printf '\n   Warnings:%s\n' "$WARNINGS"
 say "Done: main is ready for the checklist (push it)"

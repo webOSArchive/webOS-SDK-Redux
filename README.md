@@ -218,7 +218,7 @@ signed, notarized macOS installer package containing novacomd, novacom, novaterm
 and their libusb dependencies:
 
 ```bash
-./build-driver-installer-mac.sh --notarize    # produces novacom-installer-<arch>.pkg
+./build-driver-installer-mac.sh --notarize    # produces installers/novacom-installer-<arch>.pkg
 ```
 
 It builds both binaries from clean, stamped with the package version, and prints

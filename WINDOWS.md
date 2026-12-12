@@ -61,7 +61,7 @@ powershell -ExecutionPolicy Bypass -File installer-windows\build.ps1
 
 It packs the SDK `Current` points at, the PDK, the driver MSI and
 `windows\novacomd.exe` (or `-NovacomdExe <path>`) into
-`installer-windows\Output\`, about 76 MB, and prints its SHA-256. The output is
+`installers\` at the repo root (gitignored), about 76 MB, and prints its SHA-256. The output is
 not committed; publish it as a release asset.
 
 ## The batch installer

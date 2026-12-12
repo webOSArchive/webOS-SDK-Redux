@@ -35,7 +35,7 @@ if (-not (Test-Path (Join-Path $repo "$version\share\jars\webos-tools.jar"))) { 
 
 if (-not $NovacomdExe) { $NovacomdExe = Join-Path $repo 'windows\novacomd.exe' }
 $NovacomdExe = (Resolve-Path $NovacomdExe).ProviderPath
-if (-not $OutputDir) { $OutputDir = Join-Path $PSScriptRoot 'Output' }
+if (-not $OutputDir) { $OutputDir = Join-Path $repo 'installers' }
 
 $iscc = @(
 	(Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source,

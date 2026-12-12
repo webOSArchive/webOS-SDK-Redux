@@ -48,8 +48,8 @@ novacomd/                     # novacomd daemon source + build/install scripts
 novacom-tcp/                  # Wi-Fi novacom helper scripts + device firewall job
 pdk/                          # Native plug-in kit -> /opt/PalmPDK (see below)
 windows/                      # HP's novacom MSIs (x86 / x64) + prebuilt x64 novacomd.exe
-installer-package/            # Staging area for the macOS driver .pkg
 installer-windows/            # Inno Setup script + build.ps1 for the Windows setup wizard
+installers/                   # Build output (gitignored): .pkgs, the Windows wizard, release checklists
 
 install.sh                    # Installs all four parts (macOS / Linux)
 uninstall.sh                  # Removes all four parts (macOS / Linux)
@@ -218,7 +218,7 @@ stale code. `uninstall-windows.bat` reverses it, handing the service back to
 HP's novacomd, except novacom, which must go through the MSI.
 
 `installer-windows/webos-sdk-redux.iss` is the GUI equivalent, built by
-`installer-windows/build.ps1` into `installer-windows/Output/` (not committed;
+`installer-windows/build.ps1` into `installers/` (not committed;
 publish it as a release asset). It does the same steps from Pascal script, and
 keeps HP's service registration in `HKLM\SOFTWARE\webOS SDK Redux` rather than in
 the install folder. **Keep the two installers doing the same things**: a step
@@ -288,7 +288,7 @@ build the setup wizard and to test the Windows installers. Things to know there:
 - In a real Windows clone instead, `Current` is a text file holding `./0.6`
   unless `core.symlinks` is on (needs Developer Mode). Don't commit a change to
   it.
-- Never commit `installer-windows/Output/` (gitignored).
+- Never commit `installers/` (gitignored).
 - **Elevation.** The installers, `novacomd -i`/`-u` and `sc config` need an
   Administrator prompt. Building the wizard does not.
 
@@ -298,7 +298,7 @@ Build the wizard from the repo root (normal prompt):
 powershell -ExecutionPolicy Bypass -File installer-windows\build.ps1
 ```
 
-This produces `installer-windows\Output\webOS-SDK-Redux-<version>-Setup.exe`
+This produces `installers\webOS-SDK-Redux-<version>-Setup.exe`
 (about 76 MB), where `<version>` comes from `Current`, and prints its SHA-256.
 Record the hash in the release notes.
 
@@ -329,7 +329,7 @@ of which must match), regenerates the frameworks (`update-frameworks.sh`, `updat
 cross-compiles `windows/novacomd.exe` if novacomd's sources moved on since the build WINDOWS.md
 records (`windows/cross-build-novacomd.sh`, podman or docker), bumps `PKG_VERSION` if the
 drivers changed since the last release and, on a Mac, builds and checks its `.pkg`. It commits
-each step and writes `release-out/<version>/CHECKLIST.md` (gitignored) for the rest: the other
+each step and writes `installers/CHECKLIST-<version>.md` (gitignored) for the rest: the other
 Mac's `.pkg`, the Windows wizard, Luna DE (bring Lunacy's `luna-de` up to the Lunacy revision the
 frameworks came from, build every target, attach), the README's notes, device tests and
 publishing. It never pushes, tags or publishes. If the docs change shape and a

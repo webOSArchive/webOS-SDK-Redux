@@ -41,9 +41,12 @@ The script will:
 
 ## Output
 
-The script creates an architecture-specific package, depending on the environment you run the script on:
-- **Apple Silicon**: `novacom-installer-arm64.pkg`
-- **Intel Mac**: `novacom-installer-x86_64.pkg`
+The script creates an architecture-specific package in `installers/` (gitignored), depending on the Mac you run it on:
+- **Apple Silicon**: `installers/novacom-installer-arm64.pkg`
+- **Intel Mac**: `installers/novacom-installer-x86_64.pkg`
+
+The payload is staged in a temporary folder that the script removes when it finishes, so the
+build leaves nothing else in the repository.
 
 ## What the Script Does
 
@@ -93,13 +96,14 @@ After building, verify the package:
 
 ```bash
 # Check package signature
-pkgutil --check-signature novacom-installer-*.pkg
+pkgutil --check-signature installers/novacom-installer-*.pkg
 
 # List package contents
-pkgutil --payload-files novacom-installer-*.pkg
+pkgutil --payload-files installers/novacom-installer-*.pkg
 
 # View library dependencies
-otool -L installer-package/payload/usr/local/bin/novacomd
+pkgutil --expand-full installers/novacom-installer-arm64.pkg /tmp/p
+otool -L /tmp/p/Payload/usr/local/bin/novacomd
 ```
 
 ## Building on Different Architectures
@@ -108,14 +112,14 @@ otool -L installer-package/payload/usr/local/bin/novacomd
 
 ```bash
 ./build-driver-installer-mac.sh
-# Creates: novacom-installer-arm64.pkg
+# Creates: installers/novacom-installer-arm64.pkg
 ```
 
 ### On Intel Mac
 
 ```bash
 ./build-driver-installer-mac.sh
-# Creates: novacom-installer-x86_64.pkg
+# Creates: installers/novacom-installer-x86_64.pkg
 ```
 
 ## Distributing Both Architectures
@@ -185,9 +189,8 @@ Example output:
 To clean all build artifacts and rebuild from scratch:
 
 ```bash
-# Clean installer package directory
-rm -rf installer-package
-rm -f novacom-installer-*.pkg
+# Remove built packages
+rm -f installers/novacom-installer-*.pkg
 
 # Rebuild package (the script rebuilds novacomd and novacom from clean itself)
 ./build-driver-installer-mac.sh
@@ -233,9 +236,9 @@ The binaries install to `/usr/local/bin` and `/usr/local/lib`. To change this, y
 
 ## Files Created
 
-The build script creates:
+The build script stages this in a temporary folder (removed when it finishes):
 ```
-installer-package/
+<staging>/
 ├── payload/
 │   └── usr/
 │       └── local/
@@ -249,7 +252,7 @@ installer-package/
 └── scripts/
     └── postinstall
 
-novacom-installer-{arch}.pkg  (final package)
+installers/novacom-installer-{arch}.pkg  (final package)
 ```
 
 ## License
@@ -353,7 +356,7 @@ Should output: `/usr/local/bin/novacomd: valid on disk`
 ### Check all signatures in package:
 
 ```bash
-pkgutil --expand novacom-installer-arm64.pkg expanded_pkg
+pkgutil --expand installers/novacom-installer-arm64.pkg expanded_pkg
 codesign -dvvv expanded_pkg/Payload
 ```
 
@@ -384,7 +387,7 @@ codesign -dvvv expanded_pkg/Payload
 1. Get Developer ID from Apple Developer portal
 2. Download and install certificate to Keychain
 3. Run `./build-driver-installer-mac.sh` (auto-detects certificate)
-4. Optionally notarize: `xcrun notarytool submit novacom-installer-arm64.pkg`
+4. Optionally notarize: `xcrun notarytool submit installers/novacom-installer-arm64.pkg`
 
 **User Experience**:
 - No warnings
@@ -456,9 +459,9 @@ keychain profile.
 Check the result before publishing:
 
 ```bash
-pkgutil --check-signature novacom-installer-<arch>.pkg   # "Notarization: trusted..."
-xcrun stapler validate novacom-installer-<arch>.pkg
-spctl -a -vv -t install novacom-installer-<arch>.pkg      # "source=Notarized Developer ID"
+pkgutil --check-signature installers/novacom-installer-<arch>.pkg   # "Notarization: trusted..."
+xcrun stapler validate installers/novacom-installer-<arch>.pkg
+spctl -a -vv -t install installers/novacom-installer-<arch>.pkg      # "source=Notarized Developer ID"
 ```
 
 **Note**: Notarization requires Developer ID signing first.

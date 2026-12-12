@@ -146,11 +146,14 @@ NOVATERM_SCRIPT="$SCRIPT_DIR/novacom/scripts/novaterm"
 LIBUSB_COMPAT_LIB="$BREW_PREFIX/opt/libusb-compat/lib/libusb-0.1.4.dylib"
 LIBUSB_LIB="$BREW_PREFIX/opt/libusb/lib/libusb-1.0.0.dylib"
 
-PKG_DIR="$SCRIPT_DIR/installer-package"
+# The package goes in installers/; its payload is staged in a temporary folder, removed on exit.
+OUT_DIR="$SCRIPT_DIR/installers"
+PKG_DIR=$(mktemp -d "${TMPDIR:-/tmp}/novacom-pkg.XXXXXX")
+trap 'rm -rf "$PKG_DIR"' EXIT
 PAYLOAD_DIR="$PKG_DIR/payload"
 SCRIPTS_DIR="$PKG_DIR/scripts"
 
-OUTPUT_PKG="$SCRIPT_DIR/novacom-installer-${ARCH}.pkg"
+OUTPUT_PKG="$OUT_DIR/novacom-installer-${ARCH}.pkg"
 
 # Rebuild both binaries from clean, stamped with the package version.
 #
@@ -524,7 +527,12 @@ for b in "$PAYLOAD_DIR/usr/local/bin/novacomd" "$PAYLOAD_DIR/usr/local/bin/novac
     esac
 done
 
+mkdir -p "$OUT_DIR"
 rm -f "$OUTPUT_PKG"
+
+# Extended attributes (com.apple.provenance on a checked-out file) would go into the payload as
+# AppleDouble ._ files, installed beside the real ones in /usr/local/bin.
+xattr -cr "$PAYLOAD_DIR" "$SCRIPTS_DIR"
 
 pkgbuild \
     --root "$PAYLOAD_DIR" \
