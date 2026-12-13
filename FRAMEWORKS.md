@@ -10,8 +10,11 @@ or [Lunacy](https://github.com/webOSArchive/Lunacy) gives an app the framework t
 
 They also ship in apps. There is one modernized SDK for every project, and no project keeps a
 copy of its own (codepoet, 2026-12-10): an app that runs off webOS bundles the SDK's Enyo at
-build time ([Papyrus](https://github.com/webOSArchive/webos-papyrus-ereader), the webOS Archive
-ePub reader, is the first) rather than carrying its own `enyo/` folder. So a change here reaches
+build time rather than carrying its own `enyo/` folder.
+[Papyrus](https://github.com/webOSArchive/webos-papyrus-ereader), the webOS Archive ePub reader,
+was the first; the [enyo1-bootplate](https://github.com/webOSArchive/enyo1-bootplate), which new
+Enyo 1 apps start from, does the same (its `build.sh` takes `share/framework/enyo/1.0/framework`
+from the SDK's `origin/main` into a git-ignored `enyo-app/enyo/`). So a change here reaches
 shipped apps, not just a preview: treat it with a release's care, and check it in a current
 mobile engine as well as on the desktop.
 
